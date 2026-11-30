@@ -3,75 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090d16">
+<meta name="theme-color" content="#070b14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Gestor Business</title>
 <style>
-:root{--bg:#090d16;--card:#131b2e;--line:#1e293b;--txt:#f8fafc;--mut:#94a3b8;--pri:#2563eb;--ok:#10b981;--warn:#eab308;--bad:#ef4444}
+:root{--bg:#070b14;--card:#111a2e;--card2:#0b1322;--line:#1d2a44;--txt:#f1f5f9;--mut:#8593ad;--pri:#6366f1;--pri2:#a855f7;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh}
-button{cursor:pointer;font:inherit}
-input{background:#0b0f19;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:inherit;width:100%;outline:none}
+body{margin:0;background:radial-gradient(900px 500px at 0% -10%,#312e81 0%,transparent 60%),radial-gradient(700px 400px at 100% 0%,#581c87 0%,transparent 55%),var(--bg);color:var(--txt);min-height:100vh;padding-bottom:30px}
+button{cursor:pointer;font:inherit;color:inherit}
+input{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:13px 14px;font:inherit;width:100%;outline:none}
 input:focus{border-color:var(--pri)}
-.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700}
-.ghost{background:#1e293b;color:var(--txt);border:1px solid var(--line)}
-header{position:sticky;top:0;z-index:5;background:rgba(9,13,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.top h1{margin:0;font-size:18px}
-.stats{display:flex;gap:8px;overflow-x:auto}
-.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12px;color:var(--mut);white-space:nowrap}
-.st b{display:block;font-size:18px;color:var(--txt)}
-.tabs{display:flex;gap:6px}
-.tab{flex:1;background:#0b0f19;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:9px;font-size:13px;font-weight:700}
-.tab.on{background:var(--pri);color:#fff;border-color:transparent}
-main{padding:16px;max-width:900px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:18px;padding:14px}
-.card.alerta{border-left-color:var(--warn)}.card.vencido{border-left-color:var(--bad)}
-.card h3{margin:0 0 4px;font-size:16px}
-.card small,.info{color:var(--mut);font-size:13px}
-.info{display:flex;justify-content:space-between;margin:10px 0}
-.acoes{display:flex;flex-wrap:wrap;gap:6px}
-.acoes button{background:#0b0f19;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:6px 9px;font-size:12px}
-.acoes .perigo{color:#f87171}
-.badge{font-size:11px;padding:3px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
-.alert{background:rgba(234,179,8,.12);border:1px solid rgba(234,179,8,.4);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:8px}
-.alert.bad{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.5)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+
+/* CABEÇALHO */
+.hero{margin:16px 16px 0;padding:22px;border-radius:24px;background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 20px 40px -18px rgba(99,102,241,.8);display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero small{opacity:.85;font-size:13px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.hero h1{margin:4px 0 0;font-size:20px}
+.total{font-size:44px;font-weight:800;line-height:1;margin-top:6px}
+.btn-novo{background:#fff;color:#4338ca;border:0;border-radius:16px;padding:12px 16px;font-weight:800;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);z-index:1}
+
+/* CHIPS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 16px 0}
+.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
+.st b{display:block;font-size:22px}
+.st span{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase}
+.st.warn b{color:#fbbf24}.st.bad b{color:#f87171}.st.ok b{color:#34d399}
+
+/* BUSCA E ABAS */
+.wrap{padding:0 16px}
+.busca{margin:14px 0 10px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:14px}
+.tab{flex:1;background:transparent;border:0;color:var(--mut);border-radius:12px;padding:10px;font-size:13px;font-weight:700}
+.tab.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 6px 16px -6px var(--pri)}
+
+/* ALERTAS */
+.alert{display:flex;align-items:center;gap:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:14px;padding:11px 14px;font-size:13px;margin-bottom:8px}
+.alert.bad{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.4)}
+
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;padding-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;position:relative;overflow:hidden;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ok)}
+.card.alerta::before{background:var(--warn)}
+.card.vencido::before{background:var(--bad)}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{margin:0;font-size:17px;font-weight:800}
+.painel{color:var(--mut);font-size:13px;margin-top:3px}
+.badge{font-size:11px;padding:5px 10px;border-radius:999px;font-weight:800;white-space:nowrap}
+.info{display:flex;justify-content:space-between;align-items:center;margin:14px 0;background:var(--card2);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.info b{color:var(--txt)}
+.pg{font-weight:800}.pg.sim{color:#34d399}.pg.nao{color:#fbbf24}
+
+/* BOTÕES MODERNOS */
+.acoes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ab{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid transparent;border-radius:16px;padding:10px 2px;font-size:10px;font-weight:700;transition:transform .12s}
+.ab i{font-style:normal;font-size:17px;line-height:1}
+.ab:active{transform:scale(.92)}
+.ab-renovar{background:rgba(168,85,247,.15);border-color:rgba(168,85,247,.35);color:#d8b4fe}
+.ab-editar{background:rgba(234,179,8,.15);border-color:rgba(234,179,8,.35);color:#fde047}
+.ab-pago{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.35);color:#6ee7b7}
+.ab-arq{background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.35);color:#93c5fd}
+.ab-excluir{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.35);color:#fca5a5}
+
+.vazio{color:var(--mut);grid-column:1/-1;text-align:center;padding:40px;border:1px dashed var(--line);border-radius:20px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(2,6,15,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 .modal.on{display:flex}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}
-.box label{font-size:12px;color:var(--mut);font-weight:700;display:flex;flex-direction:column;gap:4px}
-.row{display:flex;gap:8px;justify-content:flex-end}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:20}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 80px -20px #000}
+.box label{font-size:11px;color:var(--mut);font-weight:800;text-transform:uppercase;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:800}
+.ghost{background:var(--card2);border:1px solid var(--line);color:var(--txt)}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:11px 18px;border-radius:14px;display:none;z-index:20;font-weight:700;box-shadow:0 10px 30px -8px var(--pri)}
 .toast.on{display:block}
 </style>
 </head>
 <body>
 
-<div id="app">
-  <header>
-    <div class="top">
-      <h1>Área de Clientes</h1>
-      <button class="btn" id="btnNovo">+ Novo</button>
-    </div>
-    <div class="stats">
-      <div class="st"><b id="sAtivos">0</b>Ativos</div>
-      <div class="st"><b id="sAlerta">0</b>Vencem em 3 dias</div>
-      <div class="st"><b id="sVencido">0</b>Vencidos</div>
-      <div class="st"><b id="sPagos">0</b>Pagos</div>
-    </div>
-    <input id="busca" type="search" placeholder="🔎 Pesquisar nome ou painel...">
-    <div class="tabs">
-      <button class="tab on" data-aba="ativos">Clientes</button>
-      <button class="tab" data-aba="pagos">Pagos</button>
-      <button class="tab" data-aba="arquivados">Arquivados</button>
-    </div>
-  </header>
-  <main>
-    <div id="alertas"></div>
-    <section class="grid" id="lista"></section>
-  </main>
+<header class="hero">
+  <div>
+    <small>Área de clientes</small>
+    <h1>Gestor Business</h1>
+    <div class="total" id="total">0</div>
+    <small>clientes cadastrados</small>
+  </div>
+  <button class="btn-novo" id="btnNovo">+ Novo</button>
+</header>
+
+<div class="stats">
+  <div class="st ok"><b id="sAtivos">0</b><span>Ativos</span></div>
+  <div class="st warn"><b id="sAlerta">0</b><span>Vencem em 3d</span></div>
+  <div class="st bad"><b id="sVencido">0</b><span>Vencidos</span></div>
 </div>
+
+<main class="wrap">
+  <input class="busca" id="busca" type="search" placeholder="🔎 Pesquisar nome ou painel...">
+  <nav class="tabs">
+    <button class="tab on" data-aba="ativos">Clientes</button>
+    <button class="tab" data-aba="pagos">Pagos</button>
+    <button class="tab" data-aba="arquivados">Arquivados</button>
+  </nav>
+  <div id="alertas"></div>
+  <section class="grid" id="lista"></section>
+</main>
 
 <div class="modal" id="mCli">
   <form class="box" id="formCli">
@@ -79,7 +116,10 @@ main{padding:16px;max-width:900px;margin:auto}
     <label>Nome<input id="fNome" required></label>
     <label>Painel<input id="fPainel" placeholder="Ex: unitv"></label>
     <label>Vencimento<input id="fVenc" type="date" required></label>
-    <div class="row"><button type="button" class="btn ghost" id="btnCancelCli">Cancelar</button><button class="btn" type="submit">Salvar</button></div>
+    <div class="row">
+      <button type="button" class="btn ghost" id="btnCancelCli">Cancelar</button>
+      <button class="btn" type="submit">Salvar</button>
+    </div>
   </form>
 </div>
 
@@ -126,15 +166,15 @@ function status(c) {
 
 function render() {
   const ativos = clientes.filter(c => !c.arquivado);
+  $("#total").textContent = clientes.length;
   $("#sAtivos").textContent = ativos.filter(c => !c.pago).length;
   $("#sAlerta").textContent = ativos.filter(c => { const n = dias(venc(c)); return n >= 0 && n <= 3; }).length;
   $("#sVencido").textContent = ativos.filter(c => dias(venc(c)) < 0).length;
-  $("#sPagos").textContent = ativos.filter(c => c.pago).length;
 
   $("#alertas").innerHTML = ativos
     .filter(c => dias(venc(c)) <= 3)
     .sort((a, b) => dias(venc(a)) - dias(venc(b)))
-    .map(c => { const n = dias(venc(c)); return `<div class="alert ${n < 0 ? "bad" : ""}">${n < 0 ? "⛔" : "⏰"} <b>${esc(c.nome)}</b> ${n < 0 ? "venceu em" : "vence em"} ${fmt(venc(c))}</div>`; })
+    .map(c => { const n = dias(venc(c)); return `<div class="alert ${n < 0 ? "bad" : ""}"><span>${n < 0 ? "⛔" : "⏰"}</span><span><b>${esc(c.nome)}</b> ${n < 0 ? "venceu em" : "vence em"} ${fmt(venc(c))}</span></div>`; })
     .join("");
 
   let lista = clientes.filter(c =>
@@ -144,24 +184,31 @@ function render() {
   lista.sort((a, b) => dias(venc(a)) - dias(venc(b)));
 
   $("#lista").innerHTML = lista.length ? lista.map(card).join("") :
-    `<div style="color:var(--mut);grid-column:1/-1;text-align:center;padding:30px">Nenhum cliente aqui.</div>`;
+    `<div class="vazio">Nenhum cliente aqui.</div>`;
 }
 
 function card(c) {
   const [cls, txt] = status(c);
-  const cor = cls === "vencido" ? "background:rgba(239,68,68,.2);color:#f87171"
-            : cls === "alerta" ? "background:rgba(234,179,8,.2);color:#facc15"
-            : "background:rgba(59,130,246,.2);color:#60a5fa";
+  const cor = cls === "vencido" ? "background:rgba(239,68,68,.18);color:#fca5a5"
+            : cls === "alerta" ? "background:rgba(245,158,11,.18);color:#fde68a"
+            : "background:rgba(16,185,129,.15);color:#6ee7b7";
   return `<div class="card ${cls}">
-    <div class="top"><div><h3>${esc(c.nome)}</h3><small>${esc(c.painel || "Sem painel")}</small></div><span class="badge" style="${cor}">${txt}</span></div>
-    <div class="info"><span>📅 ${fmt(venc(c))}</span><span>${c.pago ? "💚 Pago" : "Pendente"}</span></div>
+    <div class="card-top">
+      <div><h3>${esc(c.nome)}</h3><div class="painel">${esc(c.painel || "Sem painel")}</div></div>
+      <span class="badge" style="${cor}">${txt}</span>
+    </div>
+    <div class="info">
+      <span>📅 <b>${fmt(venc(c))}</b></span>
+      <span class="pg ${c.pago ? "sim" : "nao"}">${c.pago ? "● Pago" : "● Pendente"}</span>
+    </div>
     <div class="acoes">
-      <button onclick="acao('editar','${c.id}')">✏️ Editar</button>
-      <button onclick="acao('renovar','${c.id}')">🔄 Renovar</button>
-      <button onclick="acao('pago','${c.id}')">${c.pago ? "↩️ Não pago" : "💚 Pago"}</button>
-      <button onclick="acao('arquivar','${c.id}')">📦 ${c.arquivado ? "Desarquivar" : "Arquivar"}</button>
-      <button class="perigo" onclick="acao('excluir','${c.id}')">🗑️ Excluir</button>
-    </div></div>`;
+      <button class="ab ab-editar" onclick="acao('editar','${c.id}')"><i>✏️</i>Editar</button>
+      <button class="ab ab-renovar" onclick="acao('renovar','${c.id}')"><i>🔄</i>Renovar</button>
+      <button class="ab ab-pago" onclick="acao('pago','${c.id}')"><i>${c.pago ? "↩️" : "💚"}</i>${c.pago ? "Desfazer" : "Pago"}</button>
+      <button class="ab ab-arq" onclick="acao('arquivar','${c.id}')"><i>📦</i>${c.arquivado ? "Voltar" : "Arquivar"}</button>
+      <button class="ab ab-excluir" onclick="acao('excluir','${c.id}')"><i>🗑️</i>Excluir</button>
+    </div>
+  </div>`;
 }
 
 window.acao = async (tipo, id) => {
@@ -180,7 +227,7 @@ window.acao = async (tipo, id) => {
     if (tipo === "pago") return await updateDoc(ref, { pago: !c.pago });
     if (tipo === "arquivar") return await updateDoc(ref, { arquivado: !c.arquivado });
     if (tipo === "excluir") {
-      if (delPend !== id) { delPend = id; return toast("Toque de novo em 🗑️ para excluir"); }
+      if (delPend !== id) { delPend = id; return toast("Toque de novo em Excluir para confirmar"); }
       delPend = null;
       await deleteDoc(ref);
       return toast("Cliente excluído");
