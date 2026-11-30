@@ -7,100 +7,94 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Gestor Business</title>
 <style>
-:root{--bg:#070b14;--card:#111a2e;--card2:#0b1322;--line:#1d2a44;--txt:#f1f5f9;--mut:#8593ad;--pri:#6366f1;--pri2:#a855f7;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444}
+:root{--bg:#070b14;--card:#101828;--card2:#0b1322;--line:#1c2740;--txt:#e2e8f0;--mut:#7c8aa5;--pri:#6366f1;--pri2:#a855f7;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{margin:0;background:radial-gradient(900px 500px at 0% -10%,#312e81 0%,transparent 60%),radial-gradient(700px 400px at 100% 0%,#581c87 0%,transparent 55%),var(--bg);color:var(--txt);min-height:100vh;padding-bottom:30px}
+body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:30px}
 button{cursor:pointer;font:inherit;color:inherit}
-input{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:13px 14px;font:inherit;width:100%;outline:none}
+input{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:inherit;width:100%;outline:none}
 input:focus{border-color:var(--pri)}
 
-/* CABEÇALHO */
-.hero{margin:16px 16px 0;padding:22px;border-radius:24px;background:linear-gradient(135deg,var(--pri),var(--pri2));box-shadow:0 20px 40px -18px rgba(99,102,241,.8);display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
-.hero small{opacity:.85;font-size:13px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
-.hero h1{margin:4px 0 0;font-size:20px}
-.total{font-size:44px;font-weight:800;line-height:1;margin-top:6px}
-.btn-novo{background:#fff;color:#4338ca;border:0;border-radius:16px;padding:12px 16px;font-weight:800;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);z-index:1}
+/* CABEÇALHO DISCRETO */
+.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 16px 6px}
+.topo h1{margin:0;font-size:16px;font-weight:700}
+.total{font-size:12px;color:var(--mut)}
+.btn-novo{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:600}
+.btn-novo:hover{border-color:var(--pri);color:#c7d2fe}
 
-/* CHIPS */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 16px 0}
-.st{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}
-.st b{display:block;font-size:22px}
-.st span{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase}
-.st.warn b{color:#fbbf24}.st.bad b{color:#f87171}.st.ok b{color:#34d399}
+.stats{display:flex;gap:14px;padding:4px 16px 0;font-size:12px;color:var(--mut)}
+.stats b{color:var(--txt);font-weight:700;margin-right:3px}
+.stats .warn b{color:#fcd34d}.stats .bad b{color:#fca5a5}
 
-/* BUSCA E ABAS */
 .wrap{padding:0 16px}
-.busca{margin:14px 0 10px}
-.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:14px}
-.tab{flex:1;background:transparent;border:0;color:var(--mut);border-radius:12px;padding:10px;font-size:13px;font-weight:700}
-.tab.on{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 6px 16px -6px var(--pri)}
+.busca{margin:12px 0 10px;font-size:13px;padding:10px 12px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tab{background:none;border:0;color:var(--mut);padding:8px 10px;font-size:13px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--txt);border-bottom-color:var(--pri)}
 
 /* ALERTAS */
-.alert{display:flex;align-items:center;gap:10px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:14px;padding:11px 14px;font-size:13px;margin-bottom:8px}
-.alert.bad{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.4)}
+.alert{display:flex;align-items:center;gap:8px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25);border-radius:12px;padding:9px 12px;font-size:12.5px;margin-bottom:6px;color:#fde68a}
+.alert.bad{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.25);color:#fca5a5}
 
 /* CARDS */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;padding-bottom:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;position:relative;overflow:hidden;transition:transform .15s}
-.card:hover{transform:translateY(-2px)}
-.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--ok)}
 .card.alerta::before{background:var(--warn)}
 .card.vencido::before{background:var(--bad)}
 .card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.card h3{margin:0;font-size:17px;font-weight:800}
-.painel{color:var(--mut);font-size:13px;margin-top:3px}
-.badge{font-size:11px;padding:5px 10px;border-radius:999px;font-weight:800;white-space:nowrap}
-.info{display:flex;justify-content:space-between;align-items:center;margin:14px 0;background:var(--card2);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mut)}
-.info b{color:var(--txt)}
-.pg{font-weight:800}.pg.sim{color:#34d399}.pg.nao{color:#fbbf24}
+.card h3{margin:0;font-size:15px;font-weight:700}
+.painel{color:var(--mut);font-size:12px;margin-top:2px}
+.badge{font-size:10.5px;padding:3px 9px;border-radius:999px;font-weight:600;white-space:nowrap;background:rgba(16,185,129,.1);color:#6ee7b7}
+.badge.alerta{background:rgba(245,158,11,.1);color:#fcd34d}
+.badge.vencido{background:rgba(239,68,68,.1);color:#fca5a5}
+.info{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:12.5px;color:var(--mut)}
+.info b{color:var(--txt);font-weight:600}
+.pg.sim{color:#6ee7b7}.pg.nao{color:#fcd34d}
 
-/* BOTÕES MODERNOS */
-.acoes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.ab{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid transparent;border-radius:16px;padding:10px 2px;font-size:10px;font-weight:700;transition:transform .12s}
-.ab i{font-style:normal;font-size:17px;line-height:1}
-.ab:active{transform:scale(.92)}
-.ab-renovar{background:rgba(168,85,247,.15);border-color:rgba(168,85,247,.35);color:#d8b4fe}
-.ab-editar{background:rgba(234,179,8,.15);border-color:rgba(234,179,8,.35);color:#fde047}
-.ab-pago{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.35);color:#6ee7b7}
-.ab-arq{background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.35);color:#93c5fd}
-.ab-excluir{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.35);color:#fca5a5}
+/* BOTÕES DISCRETOS */
+.acoes{display:flex;flex-wrap:wrap;gap:6px}
+.ab{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:9px;padding:6px 9px;font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:5px}
+.ab:hover{color:var(--txt);border-color:#334155;background:var(--card2)}
+.ab.perigo:hover{color:#fca5a5;border-color:rgba(239,68,68,.35)}
+.ab i{font-style:normal;font-size:12px;opacity:.9}
 
-.vazio{color:var(--mut);grid-column:1/-1;text-align:center;padding:40px;border:1px dashed var(--line);border-radius:20px}
+.vazio{color:var(--mut);grid-column:1/-1;text-align:center;padding:40px;border:1px dashed var(--line);border-radius:18px;font-size:13px}
 
-/* MODAL */
-.modal{position:fixed;inset:0;background:rgba(2,6,15,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+/* MODAIS */
+.modal{position:fixed;inset:0;background:rgba(2,6,15,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 .modal.on{display:flex}
-.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 80px -20px #000}
-.box label{font-size:11px;color:var(--mut);font-weight:800;text-transform:uppercase;display:flex;flex-direction:column;gap:6px}
+#mConf{z-index:30}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+.box h2{margin:0;font-size:16px}
+.box label{font-size:11px;color:var(--mut);font-weight:600;display:flex;flex-direction:column;gap:6px}
+.box p{margin:0;font-size:14px;line-height:1.5;color:var(--txt)}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
-.btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:800}
-.ghost{background:var(--card2);border:1px solid var(--line);color:var(--txt)}
+.btn{background:var(--pri);border:0;color:#fff;border-radius:11px;padding:10px 16px;font-weight:600;font-size:13px}
+.btn.perigo{background:var(--bad)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--mut)}
 
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:11px 18px;border-radius:14px;display:none;z-index:20;font-weight:700;box-shadow:0 10px 30px -8px var(--pri)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:12px;display:none;z-index:40;font-size:13px}
 .toast.on{display:block}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="topo">
   <div>
-    <small>Área de clientes</small>
     <h1>Gestor Business</h1>
-    <div class="total" id="total">0</div>
-    <small>clientes cadastrados</small>
+    <div class="total"><span id="total">0</span> clientes</div>
   </div>
   <button class="btn-novo" id="btnNovo">+ Novo</button>
 </header>
 
 <div class="stats">
-  <div class="st ok"><b id="sAtivos">0</b><span>Ativos</span></div>
-  <div class="st warn"><b id="sAlerta">0</b><span>Vencem em 3d</span></div>
-  <div class="st bad"><b id="sVencido">0</b><span>Vencidos</span></div>
+  <span><b id="sAtivos">0</b>ativos</span>
+  <span class="warn"><b id="sAlerta">0</b>vencem em 3 dias</span>
+  <span class="bad"><b id="sVencido">0</b>vencidos</span>
 </div>
 
 <main class="wrap">
-  <input class="busca" id="busca" type="search" placeholder="🔎 Pesquisar nome ou painel...">
+  <input class="busca" id="busca" type="search" placeholder="Pesquisar nome ou painel">
   <nav class="tabs">
     <button class="tab on" data-aba="ativos">Clientes</button>
     <button class="tab" data-aba="pagos">Pagos</button>
@@ -110,9 +104,10 @@ input:focus{border-color:var(--pri)}
   <section class="grid" id="lista"></section>
 </main>
 
+<!-- Cadastro / edição -->
 <div class="modal" id="mCli">
   <form class="box" id="formCli">
-    <h2 id="tCli" style="margin:0;font-size:18px">Novo cliente</h2>
+    <h2 id="tCli">Novo cliente</h2>
     <label>Nome<input id="fNome" required></label>
     <label>Painel<input id="fPainel" placeholder="Ex: unitv"></label>
     <label>Vencimento<input id="fVenc" type="date" required></label>
@@ -121,6 +116,18 @@ input:focus{border-color:var(--pri)}
       <button class="btn" type="submit">Salvar</button>
     </div>
   </form>
+</div>
+
+<!-- Confirmação -->
+<div class="modal" id="mConf">
+  <div class="box">
+    <h2>Confirmar ação</h2>
+    <p id="confMsg"></p>
+    <div class="row">
+      <button type="button" class="btn ghost" id="btnNo">Cancelar</button>
+      <button type="button" class="btn" id="btnOk">Confirmar</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -149,12 +156,29 @@ const fmt = v => parse(v).toLocaleDateString("pt-BR");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const venc = c => c.vencimento || c.dataVencimento || "";
 
-let clientes = [], aba = "ativos", busca = "", editId = null, delPend = null;
+let clientes = [], aba = "ativos", busca = "", editId = null;
 
 onSnapshot(colRef, snap => {
   clientes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   render();
 }, err => toast("Erro ao ler dados: " + err.message));
+
+// CONFIRMAÇÃO
+function pedir(msg, perigo = false) {
+  return new Promise(resolve => {
+    $("#confMsg").textContent = msg;
+    $("#btnOk").className = "btn" + (perigo ? " perigo" : "");
+    $("#mConf").classList.add("on");
+    const fim = v => {
+      $("#mConf").classList.remove("on");
+      $("#btnOk").onclick = null;
+      $("#btnNo").onclick = null;
+      resolve(v);
+    };
+    $("#btnOk").onclick = () => fim(true);
+    $("#btnNo").onclick = () => fim(false);
+  });
+}
 
 function status(c) {
   const n = dias(venc(c));
@@ -174,7 +198,7 @@ function render() {
   $("#alertas").innerHTML = ativos
     .filter(c => dias(venc(c)) <= 3)
     .sort((a, b) => dias(venc(a)) - dias(venc(b)))
-    .map(c => { const n = dias(venc(c)); return `<div class="alert ${n < 0 ? "bad" : ""}"><span>${n < 0 ? "⛔" : "⏰"}</span><span><b>${esc(c.nome)}</b> ${n < 0 ? "venceu em" : "vence em"} ${fmt(venc(c))}</span></div>`; })
+    .map(c => { const n = dias(venc(c)); return `<div class="alert ${n < 0 ? "bad" : ""}">${n < 0 ? "⛔" : "⏰"} <b>${esc(c.nome)}</b> ${n < 0 ? "venceu em" : "vence em"} ${fmt(venc(c))}</div>`; })
     .join("");
 
   let lista = clientes.filter(c =>
@@ -189,24 +213,21 @@ function render() {
 
 function card(c) {
   const [cls, txt] = status(c);
-  const cor = cls === "vencido" ? "background:rgba(239,68,68,.18);color:#fca5a5"
-            : cls === "alerta" ? "background:rgba(245,158,11,.18);color:#fde68a"
-            : "background:rgba(16,185,129,.15);color:#6ee7b7";
   return `<div class="card ${cls}">
     <div class="card-top">
       <div><h3>${esc(c.nome)}</h3><div class="painel">${esc(c.painel || "Sem painel")}</div></div>
-      <span class="badge" style="${cor}">${txt}</span>
+      <span class="badge ${cls}">${txt}</span>
     </div>
     <div class="info">
-      <span>📅 <b>${fmt(venc(c))}</b></span>
-      <span class="pg ${c.pago ? "sim" : "nao"}">${c.pago ? "● Pago" : "● Pendente"}</span>
+      <span>Vence <b>${fmt(venc(c))}</b></span>
+      <span class="pg ${c.pago ? "sim" : "nao"}">${c.pago ? "Pago" : "Pendente"}</span>
     </div>
     <div class="acoes">
-      <button class="ab ab-editar" onclick="acao('editar','${c.id}')"><i>✏️</i>Editar</button>
-      <button class="ab ab-renovar" onclick="acao('renovar','${c.id}')"><i>🔄</i>Renovar</button>
-      <button class="ab ab-pago" onclick="acao('pago','${c.id}')"><i>${c.pago ? "↩️" : "💚"}</i>${c.pago ? "Desfazer" : "Pago"}</button>
-      <button class="ab ab-arq" onclick="acao('arquivar','${c.id}')"><i>📦</i>${c.arquivado ? "Voltar" : "Arquivar"}</button>
-      <button class="ab ab-excluir" onclick="acao('excluir','${c.id}')"><i>🗑️</i>Excluir</button>
+      <button class="ab" onclick="acao('editar','${c.id}')"><i>✎</i>Editar</button>
+      <button class="ab" onclick="acao('renovar','${c.id}')"><i>↻</i>Renovar</button>
+      <button class="ab" onclick="acao('pago','${c.id}')"><i>✓</i>${c.pago ? "Desfazer" : "Pago"}</button>
+      <button class="ab" onclick="acao('arquivar','${c.id}')"><i>▣</i>${c.arquivado ? "Voltar" : "Arquivar"}</button>
+      <button class="ab perigo" onclick="acao('excluir','${c.id}')"><i>✕</i>Excluir</button>
     </div>
   </div>`;
 }
@@ -217,18 +238,32 @@ window.acao = async (tipo, id) => {
   const ref = doc(db, "clientes", id);
   try {
     if (tipo === "editar") return abrirForm(c);
+
     if (tipo === "renovar") {
+      if (!await pedir(`Renovar ${c.nome} por mais 30 dias?`)) return;
       const base = dias(venc(c)) < 0 ? hoje() : parse(venc(c));
       base.setDate(base.getDate() + 30);
       const v = ymd(base);
       await updateDoc(ref, { vencimento: v, dataVencimento: v, pago: false, prolongado: true });
-      return toast("Renovado por +30 dias 🔄");
+      return toast("Renovado por 30 dias");
     }
-    if (tipo === "pago") return await updateDoc(ref, { pago: !c.pago });
-    if (tipo === "arquivar") return await updateDoc(ref, { arquivado: !c.arquivado });
+
+    if (tipo === "pago") {
+      const msg = c.pago ? `Marcar ${c.nome} como não pago?` : `Confirmar o pagamento de ${c.nome}?`;
+      if (!await pedir(msg)) return;
+      await updateDoc(ref, { pago: !c.pago });
+      return toast(c.pago ? "Marcado como não pago" : "Pagamento confirmado");
+    }
+
+    if (tipo === "arquivar") {
+      const msg = c.arquivado ? `Desarquivar ${c.nome}?` : `Arquivar ${c.nome}?`;
+      if (!await pedir(msg)) return;
+      await updateDoc(ref, { arquivado: !c.arquivado });
+      return toast(c.arquivado ? "Cliente desarquivado" : "Cliente arquivado");
+    }
+
     if (tipo === "excluir") {
-      if (delPend !== id) { delPend = id; return toast("Toque de novo em Excluir para confirmar"); }
-      delPend = null;
+      if (!await pedir(`Excluir ${c.nome} permanentemente? Esta ação não pode ser desfeita.`, true)) return;
       await deleteDoc(ref);
       return toast("Cliente excluído");
     }
@@ -245,15 +280,19 @@ function abrirForm(c) {
 }
 $("#btnNovo").onclick = () => abrirForm(null);
 $("#btnCancelCli").onclick = () => $("#mCli").classList.remove("on");
+
 $("#formCli").addEventListener("submit", async e => {
   e.preventDefault();
+  const nome = $("#fNome").value.trim();
   const v = $("#fVenc").value;
-  const dados = { nome: $("#fNome").value.trim(), painel: $("#fPainel").value.trim(), vencimento: v, dataVencimento: v };
+  const msg = editId ? `Salvar as alterações de ${nome}?` : `Cadastrar o cliente ${nome}?`;
+  if (!await pedir(msg)) return;
+  const dados = { nome, painel: $("#fPainel").value.trim(), vencimento: v, dataVencimento: v };
   try {
     if (editId) await updateDoc(doc(db, "clientes", editId), dados);
     else await addDoc(colRef, { ...dados, data: ymd(new Date()), pago: false, arquivado: false, prolongado: false, dono: "admin" });
     $("#mCli").classList.remove("on");
-    toast("Salvo ✅");
+    toast(editId ? "Alterações salvas" : "Cliente cadastrado");
   } catch (err) { toast("Erro ao salvar: " + err.message); }
 });
 
@@ -269,7 +308,7 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add("on");
   clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.classList.remove("on"), 2600);
+  window._tt = setTimeout(() => t.classList.remove("on"), 2400);
 }
 </script>
 </body>
