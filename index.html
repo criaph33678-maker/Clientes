@@ -194,4 +194,111 @@
             <input type="text" id="cli-painel" placeholder="Nome do Painel (Ex: unitv, uniplay)">
             <input type="text" id="cli-whats" placeholder="WhatsApp (Ex: 5548999998888)">
             <input type="date" id="cli-vencimento">
-            <textarea id="cli-obs" rows="2" placeholder="Observações (Ex: Usa 2 aparel
+            <textarea id="cli-obs" rows="2" placeholder="Observações (Ex: Usa 2 aparelhos, paga via Pix)"></textarea>
+            <button type="button" id="btn-salvar" class="btn-acao-modal" onclick="window.processarCliente()">SALVAR DADOS</button>
+            <button type="button" onclick="window.fecharModal()" style="background:none; border:none; color:var(--text-sub); margin-top:14px; font-weight:700; font-size:12px; cursor:pointer; text-transform:uppercase;">CANCELAR</button>
+        </div>
+    </div>
+
+    <!-- MODAL LISTA DE PAGOS -->
+    <div id="modal-pagos" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-top:0; font-size:18px; font-weight:800; color:var(--success);">Clientes Pagos</h2>
+            <div id="lista-pagos-corpo" style="text-align:left; margin-top:12px; max-height: 50vh; overflow-y: auto;"></div>
+            <button type="button" onclick="document.getElementById('modal-pagos').style.display='none'" class="btn-acao-modal" style="background:#f1f5f9; color:var(--text); box-shadow:none;">FECHAR JANELA</button>
+        </div>
+    </div>
+
+    <!-- MODAL ARQUIVADOS -->
+    <div id="modal-arquivados" class="modal">
+        <div class="modal-content">
+            <h2 style="margin-top:0; font-size:18px; font-weight:800;">Clientes Arquivados</h2>
+            <div id="lista-arquivados-corpo" style="text-align:left; margin-top:12px; max-height: 50vh; overflow-y: auto;"></div>
+            <button type="button" onclick="document.getElementById('modal-arquivados').style.display='none'" class="btn-acao-modal" style="background:#f1f5f9; color:var(--text); box-shadow:none;">FECHAR JANELA</button>
+        </div>
+    </div>
+
+    <!-- APLICATIVO -->
+    <div id="app">
+        <header class="header-fixo">
+            <div class="busca-container">
+                <input type="text" id="busca" placeholder="Buscar cliente, painel ou whats..." oninput="window.filtrar()">
+                <div class="botoes-header-direita">
+                    <button type="button" class="btn-robo-config" title="Configurar Robô" onclick="window.abrirModalRobo()">⚙️</button>
+                    <button type="button" class="btn-sair-input" onclick="window.confirmarSair()">SAIR</button>
+                </div>
+            </div>
+
+            <div class="stats-topo">
+                <span id="contagem"></span>
+                <span id="btn-ocultar-olho" style="cursor:pointer;" onclick="window.toggleOcultarStatus()">👁️</span>
+            </div>
+
+            <button type="button" class="btn-novo-cliente-topo" onclick="window.abrirModalAdd()">+ Adicionar Cliente</button>
+            
+            <div class="botoes-topo-flex">
+                <button type="button" class="btn-topo-acao btn-topo-pagos" id="btn-aba-pagos" onclick="window.abrirModalPagos()">Pagos (0)</button>
+                <button type="button" class="btn-topo-acao" id="btn-aba-arquivados" onclick="window.abrirModalArquivados()">Arquivados (0)</button>
+            </div>
+
+            <!-- MURAL INTEGRADO -->
+            <section class="secao-mural">
+                <div class="mural-header-toggle">
+                    <button type="button" class="btn-add-mural" onclick="window.muralAcao('add')">+ Nota no Mural</button>
+                    <button type="button" class="btn-toggle-mural" id="btn-hide-mural" onclick="window.toggleMuralVisivel()">Ocultar Mural</button>
+                </div>
+                <div id="wrapper-mural-retratil">
+                    <div id="lista-mural"></div>
+                </div>
+            </section>
+        </header>
+
+        <!-- CONTAINER EXCLUSIVO PARA ROLAGEM -->
+        <div class="conteudo-rolavel">
+            <section class="lista-clientes" id="lista-corpo"></section>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDMQbFBbbKFABCwwTxuESpXsz_Knz-V4FI",
+            authDomain: "meu-gestor-a7d13.firebaseapp.com",
+            projectId: "meu-gestor-a7d13",
+            storageBucket: "meu-gestor-a7d13.firebasestorage.app",
+            messagingSenderId: "1019995087685",
+            appId: "1:1019995087685:web:a063af65a4b7f234b4542c"
+        };
+
+        let app = null;
+        let db = null;
+        let dadosRaw = [];
+        let muralRaw = [];
+        let logado = null;
+        let ocultarValores = false;
+        let muralOculto = false;
+        let unsubClientes = null;
+        let unsubMural = null;
+
+        function setLoginStatus(msg) {
+            const el = document.getElementById("login-status");
+            if (el) el.innerText = msg || "";
+        }
+
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+        } catch (e) {
+            setLoginStatus("Aviso Firebase: " + e.message);
+        }
+
+        function obterValor(obj, ...chaves) {
+            for (const k of chaves) {
+                if (obj && obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+                    return obj[k];
+                }
+            }
+            return "";
+    
