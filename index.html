@@ -45,6 +45,7 @@
         
         .btn-login-3d { background: var(--primary); border: none; color: #fff; width: 100%; padding: 14px; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); transition: transform 0.1s, background 0.2s; }
         .btn-login-3d:active { transform: scale(0.98); }
+        #login-status { margin-top: 12px; font-size: 12px; font-weight: 700; color: var(--danger); min-height: 16px; }
 
         /* ESTRUTURA DO APP */
         #app { display: none; height: 100vh; width: 100vw; flex-direction: column; background: var(--bg); }
@@ -139,10 +140,11 @@
     <div id="tela-login" class="login-container">
         <div class="login-card">
             <h2>GESTOR BUSINESS</h2>
-            <input type="text" id="u" placeholder="Usuário">
-            <input type="password" id="p" placeholder="Senha">
+            <input type="text" id="u" placeholder="Usuário" autocomplete="username">
+            <input type="password" id="p" placeholder="Senha" autocomplete="current-password">
             <label class="remember-box"><input type="checkbox" id="remember"> Lembrar meu acesso</label>
-            <button type="button" class="btn-login-3d" onclick="window.logar()">ENTRAR</button>
+            <button type="button" id="btn-entrar" class="btn-login-3d">ENTRAR</button>
+            <div id="login-status"></div>
         </div>
     </div>
 
@@ -192,54 +194,4 @@
             <input type="text" id="cli-painel" placeholder="Nome do Painel (Ex: unitv, uniplay)">
             <input type="text" id="cli-whats" placeholder="WhatsApp (Ex: 5548999998888)">
             <input type="date" id="cli-vencimento">
-            <textarea id="cli-obs" rows="2" placeholder="Observações (Ex: Usa 2 aparelhos, paga via Pix)"></textarea>
-            <button type="button" id="btn-salvar" class="btn-acao-modal" onclick="window.processarCliente()">SALVAR DADOS</button>
-            <button type="button" onclick="window.fecharModal()" style="background:none; border:none; color:var(--text-sub); margin-top:14px; font-weight:700; font-size:12px; cursor:pointer; text-transform:uppercase;">CANCELAR</button>
-        </div>
-    </div>
-
-    <!-- MODAL LISTA DE PAGOS -->
-    <div id="modal-pagos" class="modal">
-        <div class="modal-content">
-            <h2 style="margin-top:0; font-size:18px; font-weight:800; color:var(--success);">Clientes Pagos</h2>
-            <div id="lista-pagos-corpo" style="text-align:left; margin-top:12px; max-height: 50vh; overflow-y: auto;"></div>
-            <button type="button" onclick="document.getElementById('modal-pagos').style.display='none'" class="btn-acao-modal" style="background:#f1f5f9; color:var(--text); box-shadow:none;">FECHAR JANELA</button>
-        </div>
-    </div>
-
-    <!-- MODAL ARQUIVADOS -->
-    <div id="modal-arquivados" class="modal">
-        <div class="modal-content">
-            <h2 style="margin-top:0; font-size:18px; font-weight:800;">Clientes Arquivados</h2>
-            <div id="lista-arquivados-corpo" style="text-align:left; margin-top:12px; max-height: 50vh; overflow-y: auto;"></div>
-            <button type="button" onclick="document.getElementById('modal-arquivados').style.display='none'" class="btn-acao-modal" style="background:#f1f5f9; color:var(--text); box-shadow:none;">FECHAR JANELA</button>
-        </div>
-    </div>
-
-    <!-- APLICATIVO -->
-    <div id="app">
-        <header class="header-fixo">
-            <div class="busca-container">
-                <input type="text" id="busca" placeholder="Buscar cliente, painel ou whats..." oninput="window.filtrar()">
-                <div class="botoes-header-direita">
-                    <button type="button" class="btn-robo-config" title="Configurar Robô" onclick="window.abrirModalRobo()">⚙️</button>
-                    <button type="button" class="btn-sair-input" onclick="window.confirmarSair()">SAIR</button>
-                </div>
-            </div>
-
-            <div class="stats-topo">
-                <span id="contagem"></span>
-                <span id="btn-ocultar-olho" style="cursor:pointer;" onclick="window.toggleOcultarStatus()">👁️</span>
-            </div>
-
-            <button type="button" class="btn-novo-cliente-topo" onclick="window.abrirModalAdd()">+ Adicionar Cliente</button>
-            
-            <div class="botoes-topo-flex">
-                <button type="button" class="btn-topo-acao btn-topo-pagos" id="btn-aba-pagos" onclick="window.abrirModalPagos()">Pagos (0)</button>
-                <button type="button" class="btn-topo-acao" id="btn-aba-arquivados" onclick="window.abrirModalArquivados()">Arquivados (0)</button>
-            </div>
-
-            <!-- MURAL INTEGRADO -->
-            <section class="secao-mural">
-                <div class="mural-header-toggle">
-                    <button type="button" class="btn-add-mural" onclick="window.muralAcao('add')">+
+            <textarea id="cli-obs" rows="2" placeholder="Observações (Ex: Usa 2 aparel
