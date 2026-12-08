@@ -75,7 +75,7 @@
         .btn-toggle-mural { background: transparent; border: none; color: var(--text-sub); font-size: 11px; font-weight: 700; padding: 8px; cursor: pointer; }
         
         #wrapper-mural-retratil { max-height: 100px; overflow-y: auto; margin-top: 8px; }
-        .card-aviso { background: #ffffff; padding: 10px 14px; border-radius: 12px; margin-bottom: 6px; font-size: 12px; font-weight: 600; border-left: 4px solid var(--primary); color: var(--text); box-shadow: var(--shadow-sm); border-top: 1px solid #f1f5f9; border-right: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
+        .card-aviso { background: #ffffff; padding: 10px 14px; border-radius: 12px; margin-bottom: 6px; font-size: 12px; font-weight: 600; border-left: 4px solid var(--primary); color: var(--text); box-shadow: var(--shadow-sm); border-top: 1px solid #f1f5f9; border-right: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
         /* CONTEÚDO ROLÁVEL */
         .conteudo-rolavel { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; background: var(--bg); }
@@ -83,6 +83,7 @@
         /* CARDS DOS CLIENTES */
         .card-cliente { background: var(--card); border: 1px solid var(--card-brd); border-radius: 20px; padding: 18px; margin-bottom: 14px; position: relative; display: flex; flex-direction: column; box-shadow: var(--shadow-md); transition: transform 0.2s, box-shadow 0.2s; }
         .card-cliente.vencido-border { border: 1.5px solid rgba(239, 68, 68, 0.4) !important; box-shadow: 0 4px 16px rgba(239, 68, 68, 0.08); }
+        .card-cliente.pago-border { border: 1.5px solid rgba(16, 185, 129, 0.6) !important; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.08); }
         
         .card-cliente h3 { margin: 0 0 6px 0; font-size: 17px; font-weight: 800; color: var(--text); width: 60%; letter-spacing: -0.3px; }
         .info-p { font-size: 13px; color: var(--text-sub); margin: 3px 0; font-weight: 500; }
@@ -98,6 +99,7 @@
         .status-vencimento.em-dia { background: #dcfce7; color: #15803d; }
         .status-vencimento.vence-logo { background: #fef9c3; color: #a16207; }
         .status-vencimento.vencido { background: #fee2e2; color: #b91c1c; }
+        .status-vencimento.pago-status { background: #d1fae5; color: #065f46; }
 
         /* BOTÕES DE AÇÃO */
         .flex-botoes-icones { display: flex; gap: 8px; justify-content: flex-end; align-items: center; width: 100%; flex-wrap: wrap; }
@@ -140,7 +142,7 @@
             <input type="text" id="u" placeholder="Usuário">
             <input type="password" id="p" placeholder="Senha">
             <label class="remember-box"><input type="checkbox" id="remember"> Lembrar meu acesso</label>
-            <button class="btn-login-3d" onclick="window.logar()">ENTRAR</button>
+            <button type="button" class="btn-login-3d" onclick="window.logar()">ENTRAR</button>
         </div>
     </div>
 
@@ -176,8 +178,8 @@
                 </div>
             </div>
 
-            <button class="btn-acao-modal" onclick="window.salvarConfigRobo()">SALVAR CONFIGURAÇÕES</button>
-            <button onclick="document.getElementById('modal-robo').style.display='none'" style="background:none; border:none; color:var(--text-sub); margin-top:14px; font-weight:700; font-size:12px; cursor:pointer; text-transform:uppercase;">FECHAR</button>
+            <button type="button" class="btn-acao-modal" onclick="window.salvarConfigRobo()">SALVAR CONFIGURAÇÕES</button>
+            <button type="button" onclick="document.getElementById('modal-robo').style.display='none'" style="background:none; border:none; color:var(--text-sub); margin-top:14px; font-weight:700; font-size:12px; cursor:pointer; text-transform:uppercase;">FECHAR</button>
         </div>
     </div>
 
@@ -191,8 +193,8 @@
             <input type="text" id="cli-whats" placeholder="WhatsApp (Ex: 5548999998888)">
             <input type="date" id="cli-vencimento">
             <textarea id="cli-obs" rows="2" placeholder="Observações (Ex: Usa 2 aparelhos, paga via Pix)"></textarea>
-            <button id="btn-salvar" class="btn-acao-modal" onclick="window.processarCliente()">SALVAR DADOS</button>
-            <button onclick="window.fecharModal()" style="background:none; border:none; color:var(--text-sub); margin-top:14px; font-weight:700; font-size:12px; cursor:pointer; text-transform:uppercase;">CANCELAR</button>
+            <button type="button" id="btn-salvar" class="btn-acao-modal" onclick="window.processarCliente()">SALVAR DADOS</button>
+            <button type="button" onclick="window.fecharModal()" style="background:none; border:none; color:var(--text-sub); margin-top:14px; font-weight:700; font-size:12px; cursor:pointer; text-transform:uppercase;">CANCELAR</button>
         </div>
     </div>
 
@@ -201,7 +203,7 @@
         <div class="modal-content">
             <h2 style="margin-top:0; font-size:18px; font-weight:800; color:var(--success);">Clientes Pagos</h2>
             <div id="lista-pagos-corpo" style="text-align:left; margin-top:12px; max-height: 50vh; overflow-y: auto;"></div>
-            <button onclick="document.getElementById('modal-pagos').style.display='none'" class="btn-acao-modal" style="background:#f1f5f9; color:var(--text); box-shadow:none;">FECHAR JANELA</button>
+            <button type="button" onclick="document.getElementById('modal-pagos').style.display='none'" class="btn-acao-modal" style="background:#f1f5f9; color:var(--text); box-shadow:none;">FECHAR JANELA</button>
         </div>
     </div>
 
@@ -210,7 +212,7 @@
         <div class="modal-content">
             <h2 style="margin-top:0; font-size:18px; font-weight:800;">Clientes Arquivados</h2>
             <div id="lista-arquivados-corpo" style="text-align:left; margin-top:12px; max-height: 50vh; overflow-y: auto;"></div>
-            <button onclick="document.getElementById('modal-arquivados').style.display='none'" class="btn-acao-modal" style="background:#f1f5f9; color:var(--text); box-shadow:none;">FECHAR JANELA</button>
+            <button type="button" onclick="document.getElementById('modal-arquivados').style.display='none'" class="btn-acao-modal" style="background:#f1f5f9; color:var(--text); box-shadow:none;">FECHAR JANELA</button>
         </div>
     </div>
 
@@ -220,8 +222,8 @@
             <div class="busca-container">
                 <input type="text" id="busca" placeholder="Buscar cliente, painel ou whats..." oninput="window.filtrar()">
                 <div class="botoes-header-direita">
-                    <button class="btn-robo-config" title="Configurar Robô" onclick="window.abrirModalRobo()">⚙️</button>
-                    <button class="btn-sair-input" onclick="window.confirmarSair()">SAIR</button>
+                    <button type="button" class="btn-robo-config" title="Configurar Robô" onclick="window.abrirModalRobo()">⚙️</button>
+                    <button type="button" class="btn-sair-input" onclick="window.confirmarSair()">SAIR</button>
                 </div>
             </div>
 
@@ -230,82 +232,14 @@
                 <span id="btn-ocultar-olho" style="cursor:pointer;" onclick="window.toggleOcultarStatus()">👁️</span>
             </div>
 
-            <button class="btn-novo-cliente-topo" onclick="window.abrirModalAdd()">+ Adicionar Cliente</button>
+            <button type="button" class="btn-novo-cliente-topo" onclick="window.abrirModalAdd()">+ Adicionar Cliente</button>
             
             <div class="botoes-topo-flex">
-                <button class="btn-topo-acao btn-topo-pagos" id="btn-aba-pagos" onclick="window.abrirModalPagos()">Pagos (0)</button>
-                <button class="btn-topo-acao" id="btn-aba-arquivados" onclick="window.abrirModalArquivados()">Arquivados (0)</button>
+                <button type="button" class="btn-topo-acao btn-topo-pagos" id="btn-aba-pagos" onclick="window.abrirModalPagos()">Pagos (0)</button>
+                <button type="button" class="btn-topo-acao" id="btn-aba-arquivados" onclick="window.abrirModalArquivados()">Arquivados (0)</button>
             </div>
 
             <!-- MURAL INTEGRADO -->
             <section class="secao-mural">
                 <div class="mural-header-toggle">
-                    <button class="btn-add-mural" onclick="window.muralAcao('add')">+ Nota no Mural</button>
-                    <button class="btn-toggle-mural" id="btn-hide-mural" onclick="window.toggleMuralVisivel()">Ocultar Mural</button>
-                </div>
-                <div id="wrapper-mural-retratil">
-                    <div id="lista-mural"></div>
-                </div>
-            </section>
-        </header>
-
-        <!-- CONTAINER EXCLUSIVO PARA ROLAGEM -->
-        <div class="conteudo-rolavel">
-            <section class="lista-clientes" id="lista-corpo"></section>
-        </div>
-    </div>
-
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, query, where, getDocs, orderBy, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyDMQbFBbbKFABCwwTxuESpXsz_Knz-V4FI",
-            authDomain: "meu-gestor-a7d13.firebaseapp.com",
-            projectId: "meu-gestor-a7d13",
-            storageBucket: "meu-gestor-a7d13.firebasestorage.app",
-            messagingSenderId: "1019995087685",
-            appId: "1:1019995087685:web:a063af65a4b7f234b4542c"
-        };
-
-        let app, db;
-        let dadosRaw = [];
-        let pagosRaw = [];
-        let arquivadosRaw = [];
-        let logado = null;
-        let ocultarValores = false;
-        let muralOculto = false;
-
-        try {
-            app = initializeApp(firebaseConfig);
-            db = getFirestore(app);
-        } catch (e) {
-            alert("Erro Firebase: " + e.message);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedU = localStorage.getItem('gestor_u');
-            const savedP = localStorage.getItem('gestor_p');
-            if(savedU && savedP) { 
-                document.getElementById('u').value = savedU; 
-                document.getElementById('p').value = savedP; 
-                document.getElementById('remember').checked = true; 
-                window.logar(); 
-            }
-            if(localStorage.getItem('mural_oculto') === 'true') {
-                muralOculto = true;
-                const el = document.getElementById('wrapper-mural-retratil');
-                if(el) el.style.display = 'none';
-                const btn = document.getElementById('btn-hide-mural');
-                if(btn) btn.innerText = "Exibir Mural";
-            }
-        });
-
-        window.logar = async () => {
-            const btn = document.querySelector('.btn-login-3d');
-            try {
-                const login = document.getElementById('u').value.toLowerCase().trim();
-                const pass = document.getElementById('p').value;
-
-                if(!login || !pass) {
-                    return al
+                    <button type="button" class="btn-add-mural" onclick="window.muralAcao('add')">+
