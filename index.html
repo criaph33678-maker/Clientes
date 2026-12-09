@@ -1,658 +1,315 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#090d16">
-    <title>Gestor Business</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Gestor Business</title>
+<style>
+:root{--bg:#070b14;--card:#101828;--card2:#0b1322;--line:#1c2740;--txt:#e2e8f0;--mut:#7c8aa5;--pri:#6366f1;--pri2:#a855f7;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:30px}
+button{cursor:pointer;font:inherit;color:inherit}
+input{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:inherit;width:100%;outline:none}
+input:focus{border-color:var(--pri)}
 
-        :root {
-            --bg: #090d16;
-            --surface: #111827;
-            --surface-2: #192234;
-            --border: #243049;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --primary: #3b82f6;
-            --primary-dark: #2563eb;
-            --ok: #10b981;
-            --warn: #f59e0b;
-            --err: #ef4444;
-        }
+/* CABEÇALHO DISCRETO */
+.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 16px 6px}
+.topo h1{margin:0;font-size:16px;font-weight:700}
+.total{font-size:12px;color:var(--mut)}
+.btn-novo{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:600}
+.btn-novo:hover{border-color:var(--pri);color:#c7d2fe}
 
-        * {
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+.stats{display:flex;gap:14px;padding:4px 16px 0;font-size:12px;color:var(--mut)}
+.stats b{color:var(--txt);font-weight:700;margin-right:3px}
+.stats .warn b{color:#fcd34d}.stats .bad b{color:#fca5a5}
 
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--bg);
-            color: var(--text);
-            overflow: hidden;
-        }
+.wrap{padding:0 16px}
+.busca{margin:12px 0 10px;font-size:13px;padding:10px 12px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tab{background:none;border:0;color:var(--mut);padding:8px 10px;font-size:13px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--txt);border-bottom-color:var(--pri)}
 
-        .app-shell {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            height: 100%;
-            max-width: 720px;
-            margin: 0 auto;
-            background: var(--bg);
-        }
+/* ALERTAS */
+.alert{display:flex;align-items:center;gap:8px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25);border-radius:12px;padding:9px 12px;font-size:12.5px;margin-bottom:6px;color:#fde68a}
+.alert.bad{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.25);color:#fca5a5}
 
-        .topbar {
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: calc(env(safe-area-inset-top) + 12px) 16px 12px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 20;
-        }
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--ok)}
+.card.alerta::before{background:var(--warn)}
+.card.vencido::before{background:var(--bad)}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{margin:0;font-size:15px;font-weight:700}
+.painel{color:var(--mut);font-size:12px;margin-top:2px}
+.badge{font-size:10.5px;padding:3px 9px;border-radius:999px;font-weight:600;white-space:nowrap;background:rgba(16,185,129,.1);color:#6ee7b7}
+.badge.alerta{background:rgba(245,158,11,.1);color:#fcd34d}
+.badge.vencido{background:rgba(239,68,68,.1);color:#fca5a5}
+.info{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:12.5px;color:var(--mut)}
+.info b{color:var(--txt);font-weight:600}
+.pg.sim{color:#6ee7b7}.pg.nao{color:#fcd34d}
 
-        .topbar-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
+/* BOTÕES DISCRETOS */
+.acoes{display:flex;flex-wrap:wrap;gap:6px}
+.ab{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:9px;padding:6px 9px;font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:5px}
+.ab:hover{color:var(--txt);border-color:#334155;background:var(--card2)}
+.ab.perigo:hover{color:#fca5a5;border-color:rgba(239,68,68,.35)}
+.ab i{font-style:normal;font-size:12px;opacity:.9}
 
-        .brand-title {
-            font-size: 16px;
-            font-weight: 800;
-            letter-spacing: -0.3px;
-            margin: 0 auto 0 0;
-        }
+.vazio{color:var(--mut);grid-column:1/-1;text-align:center;padding:40px;border:1px dashed var(--line);border-radius:18px;font-size:13px}
 
-        .sync-badge {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 5px 9px;
-            border-radius: 999px;
-            background: var(--surface-2);
-            color: var(--muted);
-            border: 1px solid var(--border);
-            max-width: 230px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
+/* MODAIS */
+.modal{position:fixed;inset:0;background:rgba(2,6,15,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+#mConf{z-index:30}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+.box h2{margin:0;font-size:16px}
+.box label{font-size:11px;color:var(--mut);font-weight:600;display:flex;flex-direction:column;gap:6px}
+.box p{margin:0;font-size:14px;line-height:1.5;color:var(--txt)}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.btn{background:var(--pri);border:0;color:#fff;border-radius:11px;padding:10px 16px;font-weight:600;font-size:13px}
+.btn.perigo{background:var(--bad)}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--mut)}
 
-        .sync-badge.ok {
-            color: #6ee7b7;
-            border-color: rgba(16, 185, 129, 0.35);
-            background: rgba(16, 185, 129, 0.12);
-        }
-
-        .sync-badge.err {
-            color: #fca5a5;
-            border-color: rgba(239, 68, 68, 0.4);
-            background: rgba(239, 68, 68, 0.14);
-        }
-
-        .icon-btn {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            border-radius: 10px;
-            height: 34px;
-            padding: 0 10px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .search-box {
-            display: flex;
-            align-items: center;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 0 12px;
-        }
-
-        .search-box input {
-            width: 100%;
-            background: transparent;
-            border: none;
-            color: var(--text);
-            padding: 11px 4px;
-            font-size: 14px;
-            font-weight: 500;
-            outline: none;
-        }
-
-        .search-box input::placeholder {
-            color: var(--muted);
-        }
-
-        .btn-primary {
-            width: 100%;
-            background: var(--primary);
-            border: none;
-            color: #fff;
-            border-radius: 12px;
-            padding: 12px 14px;
-            font-size: 13px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            cursor: pointer;
-        }
-
-        .btn-primary:active {
-            background: var(--primary-dark);
-        }
-
-        .sub-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .btn-sec {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            border-radius: 10px;
-            padding: 9px 10px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .mural-box {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px;
-        }
-
-        .mural-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .mural-title {
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: var(--muted);
-            letter-spacing: 0.4px;
-        }
-
-        .mural-controls {
-            display: flex;
-            gap: 6px;
-        }
-
-        .mural-mini-btn {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text);
-            border-radius: 8px;
-            padding: 5px 8px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .mural-list {
-            margin-top: 8px;
-            max-height: 80px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .mural-item {
-            background: var(--surface);
-            border-left: 3px solid var(--primary);
-            border-radius: 8px;
-            padding: 7px 10px;
-            font-size: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .mural-del {
-            background: transparent;
-            border: none;
-            color: #fca5a5;
-            font-weight: 800;
-            cursor: pointer;
-            padding: 2px 6px;
-        }
-
-        .content-scroll {
-            flex: 1;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            padding: 14px 16px 36px 16px;
-        }
-
-        .stats-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12px;
-            color: var(--muted);
-            font-weight: 700;
-            margin-bottom: 10px;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .diag-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 14px;
-            margin-bottom: 12px;
-            font-size: 12px;
-            color: var(--muted);
-            line-height: 1.5;
-        }
-
-        .diag-box strong {
-            color: var(--text);
-        }
-
-        .path-form {
-            display: flex;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .path-form input {
-            flex: 1;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            border-radius: 10px;
-            padding: 9px 11px;
-            font-size: 12px;
-            outline: none;
-        }
-
-        .client-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 15px;
-            margin-bottom: 12px;
-        }
-
-        .client-card.is-vencido {
-            border-color: rgba(239, 68, 68, 0.55);
-        }
-
-        .client-card.is-pago {
-            border-color: rgba(16, 185, 129, 0.55);
-        }
-
-        .card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-
-        .client-name {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 800;
-            word-break: break-word;
-        }
-
-        .badges {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 4px;
-            flex-shrink: 0;
-        }
-
-        .pill {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 4px 9px;
-            border-radius: 999px;
-            text-transform: uppercase;
-        }
-
-        .pill.ok {
-            background: rgba(16, 185, 129, 0.16);
-            color: #6ee7b7;
-        }
-
-        .pill.warn {
-            background: rgba(245, 158, 11, 0.18);
-            color: #fcd34d;
-        }
-
-        .pill.err {
-            background: rgba(239, 68, 68, 0.18);
-            color: #fca5a5;
-        }
-
-        .pill.prolong {
-            background: rgba(249, 115, 22, 0.18);
-            color: #fdba74;
-        }
-
-        .meta-line {
-            font-size: 13px;
-            color: var(--muted);
-            margin: 3px 0;
-        }
-
-        .meta-line strong {
-            color: var(--text);
-        }
-
-        .obs-note {
-            margin-top: 8px;
-            background: var(--surface-2);
-            border: 1px dashed var(--border);
-            border-radius: 10px;
-            padding: 8px 10px;
-            font-size: 12px;
-            color: #cbd5e1;
-            word-break: break-word;
-        }
-
-        .actions-row {
-            margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            justify-content: flex-end;
-        }
-
-        .act-btn {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            border-radius: 9px;
-            padding: 7px 10px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .act-btn.pago {
-            border-color: rgba(16, 185, 129, 0.4);
-            color: #6ee7b7;
-        }
-
-        .act-btn.renovar {
-            border-color: rgba(168, 85, 247, 0.45);
-            color: #d8b4fe;
-        }
-
-        .act-btn.prolongar {
-            border-color: rgba(249, 115, 22, 0.45);
-            color: #fdba74;
-        }
-
-        .act-btn.excluir {
-            border-color: rgba(239, 68, 68, 0.45);
-            color: #fca5a5;
-        }
-
-        .empty-state {
-            text-align: center;
-            color: var(--muted);
-            padding: 20px 12px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.72);
-            z-index: 100;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
-
-        .modal-box {
-            width: 100%;
-            max-width: 390px;
-            max-height: 88vh;
-            overflow-y: auto;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 20px;
-        }
-
-        .modal-title {
-            margin: 0 0 14px 0;
-            font-size: 17px;
-            font-weight: 800;
-        }
-
-        .field-label {
-            display: block;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--muted);
-            text-transform: uppercase;
-            margin: 10px 0 4px 0;
-        }
-
-        .field-input, .field-textarea, .field-select {
-            width: 100%;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 14px;
-            outline: none;
-        }
-
-        .modal-actions {
-            margin-top: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .btn-cancel {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--muted);
-            border-radius: 10px;
-            padding: 10px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .list-row {
-            padding: 9px 0;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-        }
-    </style>
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:12px;display:none;z-index:40;font-size:13px}
+.toast.on{display:block}
+</style>
 </head>
 <body>
-    <div id="app" class="app-shell">
-        <header class="topbar">
-            <div class="topbar-row">
-                <h1 class="brand-title">Gestor Business</h1>
-                <span id="sync-badge" class="sync-badge">Verificando...</span>
-                <button type="button" class="icon-btn" id="btn-recarregar">Atualizar</button>
-                <button type="button" class="icon-btn" id="btn-ocultar">Ocultar</button>
-                <button type="button" class="icon-btn" id="btn-robo">Robô</button>
-            </div>
 
-            <div class="search-box">
-                <input type="search" id="busca" placeholder="Buscar cliente, painel ou WhatsApp...">
-            </div>
+<header class="topo">
+  <div>
+    <h1>Gestor Business</h1>
+    <div class="total"><span id="total">0</span> clientes</div>
+  </div>
+  <button class="btn-novo" id="btnNovo">+ Novo</button>
+</header>
 
-            <button type="button" class="btn-primary" id="btn-novo">+ Adicionar Cliente</button>
+<div class="stats">
+  <span><b id="sAtivos">0</b>ativos</span>
+  <span class="warn"><b id="sAlerta">0</b>vencem em 3 dias</span>
+  <span class="bad"><b id="sVencido">0</b>vencidos</span>
+</div>
 
-            <div class="sub-actions">
-                <button type="button" class="btn-sec" id="btn-pagos">Pagos (0)</button>
-                <button type="button" class="btn-sec" id="btn-arquivados">Arquivados (0)</button>
-            </div>
+<main class="wrap">
+  <input class="busca" id="busca" type="search" placeholder="Pesquisar nome ou painel">
+  <nav class="tabs">
+    <button class="tab on" data-aba="ativos">Clientes</button>
+    <button class="tab" data-aba="pagos">Pagos</button>
+    <button class="tab" data-aba="arquivados">Arquivados</button>
+  </nav>
+  <div id="alertas"></div>
+  <section class="grid" id="lista"></section>
+</main>
 
-            <div class="mural-box">
-                <div class="mural-head">
-                    <span class="mural-title">Mural de Avisos</span>
-                    <div class="mural-controls">
-                        <button type="button" class="mural-mini-btn" id="btn-add-nota">+ Nota</button>
-                        <button type="button" class="mural-mini-btn" id="btn-toggle-mural">Ocultar</button>
-                    </div>
-                </div>
-                <div id="mural-list" class="mural-list"></div>
-            </div>
-        </header>
-
-        <main class="content-scroll">
-            <div class="stats-bar">
-                <span id="contador">Clientes ativos: 0</span>
-                <span id="caminho-ativo">Fonte: -</span>
-            </div>
-
-            <div id="diagnostico" class="diag-box">
-                <strong>Diagnóstico de conexão:</strong> <span id="diag-texto">Consultando Firestore (projeto meu-gestor-a7d13)...</span>
-                <div class="path-form">
-                    <input type="text" id="input-caminho-custom" placeholder="Ex: usuarios/seu_login/clientes ou clientes">
-                    <button type="button" class="icon-btn" id="btn-usar-caminho">Buscar</button>
-                </div>
-            </div>
-
-            <div id="lista-clientes"></div>
-        </main>
+<!-- Cadastro / edição -->
+<div class="modal" id="mCli">
+  <form class="box" id="formCli">
+    <h2 id="tCli">Novo cliente</h2>
+    <label>Nome<input id="fNome" required></label>
+    <label>Painel<input id="fPainel" placeholder="Ex: unitv"></label>
+    <label>Vencimento<input id="fVenc" type="date" required></label>
+    <div class="row">
+      <button type="button" class="btn ghost" id="btnCancelCli">Cancelar</button>
+      <button class="btn" type="submit">Salvar</button>
     </div>
+  </form>
+</div>
 
-    <!-- Modal Cliente -->
-    <div id="modal-cliente" class="modal-backdrop">
-        <div class="modal-box">
-            <h2 id="titulo-modal-cliente" class="modal-title">Novo Cliente</h2>
-            <input type="hidden" id="cli-id">
-            <label class="field-label" for="cli-nome">Nome</label>
-            <input type="text" id="cli-nome" class="field-input" placeholder="Nome do cliente">
-            <label class="field-label" for="cli-painel">Painel / Serviço</label>
-            <input type="text" id="cli-painel" class="field-input" placeholder="Ex: unitv, uniplay">
-            <label class="field-label" for="cli-whats">WhatsApp</label>
-            <input type="text" id="cli-whats" class="field-input" placeholder="Ex: 5548999998888">
-            <label class="field-label" for="cli-venc">Vencimento</label>
-            <input type="date" id="cli-venc" class="field-input">
-            <label class="field-label" for="cli-obs">Observações</label>
-            <textarea id="cli-obs" rows="2" class="field-textarea" placeholder="Detalhes, telas, pagamento..."></textarea>
-            <div class="modal-actions">
-                <button type="button" class="btn-primary" id="btn-salvar-cliente">Salvar</button>
-                <button type="button" class="btn-cancel" data-close="modal-cliente">Cancelar</button>
-            </div>
-        </div>
+<!-- Confirmação -->
+<div class="modal" id="mConf">
+  <div class="box">
+    <h2>Confirmar ação</h2>
+    <p id="confMsg"></p>
+    <div class="row">
+      <button type="button" class="btn ghost" id="btnNo">Cancelar</button>
+      <button type="button" class="btn" id="btnOk">Confirmar</button>
     </div>
+  </div>
+</div>
 
-    <!-- Modal Pagos -->
-    <div id="modal-pagos" class="modal-backdrop">
-        <div class="modal-box">
-            <h2 class="modal-title">Clientes Pagos</h2>
-            <div id="corpo-pagos"></div>
-            <div class="modal-actions">
-                <button type="button" class="btn-cancel" data-close="modal-pagos">Fechar</button>
-            </div>
-        </div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDMQbFBbbKFABCwwTxuESpXsz_Knz-V4FI",
+  authDomain: "meu-gestor-a7d13.firebaseapp.com",
+  projectId: "meu-gestor-a7d13",
+  storageBucket: "meu-gestor-a7d13.firebasestorage.app",
+  messagingSenderId: "1019995087685",
+  appId: "1:1019995087685:web:a063af65a4b7f234b4542c"
+});
+const db = getFirestore(app);
+const colRef = collection(db, "clientes");
+
+const $ = s => document.querySelector(s);
+const hoje = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const ymd = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const dias = v => Math.round((parse(v) - hoje()) / 86400000);
+const fmt = v => parse(v).toLocaleDateString("pt-BR");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const venc = c => c.vencimento || c.dataVencimento || "";
+
+let clientes = [], aba = "ativos", busca = "", editId = null;
+
+onSnapshot(colRef, snap => {
+  clientes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  render();
+}, err => toast("Erro ao ler dados: " + err.message));
+
+// CONFIRMAÇÃO
+function pedir(msg, perigo = false) {
+  return new Promise(resolve => {
+    $("#confMsg").textContent = msg;
+    $("#btnOk").className = "btn" + (perigo ? " perigo" : "");
+    $("#mConf").classList.add("on");
+    const fim = v => {
+      $("#mConf").classList.remove("on");
+      $("#btnOk").onclick = null;
+      $("#btnNo").onclick = null;
+      resolve(v);
+    };
+    $("#btnOk").onclick = () => fim(true);
+    $("#btnNo").onclick = () => fim(false);
+  });
+}
+
+function status(c) {
+  const n = dias(venc(c));
+  if (n < 0) return ["vencido", "Vencido há " + (-n) + "d"];
+  if (n === 0) return ["alerta", "Vence hoje"];
+  if (n <= 3) return ["alerta", "Vence em " + n + "d"];
+  return ["ok", "Em dia"];
+}
+
+function render() {
+  const ativos = clientes.filter(c => !c.arquivado);
+  $("#total").textContent = clientes.length;
+  $("#sAtivos").textContent = ativos.filter(c => !c.pago).length;
+  $("#sAlerta").textContent = ativos.filter(c => { const n = dias(venc(c)); return n >= 0 && n <= 3; }).length;
+  $("#sVencido").textContent = ativos.filter(c => dias(venc(c)) < 0).length;
+
+  $("#alertas").innerHTML = ativos
+    .filter(c => dias(venc(c)) <= 3)
+    .sort((a, b) => dias(venc(a)) - dias(venc(b)))
+    .map(c => { const n = dias(venc(c)); return `<div class="alert ${n < 0 ? "bad" : ""}">${n < 0 ? "⛔" : "⏰"} <b>${esc(c.nome)}</b> ${n < 0 ? "venceu em" : "vence em"} ${fmt(venc(c))}</div>`; })
+    .join("");
+
+  let lista = clientes.filter(c =>
+    aba === "ativos" ? !c.arquivado && !c.pago :
+    aba === "pagos" ? !c.arquivado && c.pago : !!c.arquivado);
+  if (busca) lista = lista.filter(c => [c.nome, c.painel].some(x => String(x || "").toLowerCase().includes(busca)));
+  lista.sort((a, b) => dias(venc(a)) - dias(venc(b)));
+
+  $("#lista").innerHTML = lista.length ? lista.map(card).join("") :
+    `<div class="vazio">Nenhum cliente aqui.</div>`;
+}
+
+function card(c) {
+  const [cls, txt] = status(c);
+  return `<div class="card ${cls}">
+    <div class="card-top">
+      <div><h3>${esc(c.nome)}</h3><div class="painel">${esc(c.painel || "Sem painel")}</div></div>
+      <span class="badge ${cls}">${txt}</span>
     </div>
-
-    <!-- Modal Arquivados -->
-    <div id="modal-arquivados" class="modal-backdrop">
-        <div class="modal-box">
-            <h2 class="modal-title">Clientes Arquivados</h2>
-            <div id="corpo-arquivados"></div>
-            <div class="modal-actions">
-                <button type="button" class="btn-cancel" data-close="modal-arquivados">Fechar</button>
-            </div>
-        </div>
+    <div class="info">
+      <span>Vence <b>${fmt(venc(c))}</b></span>
+      <span class="pg ${c.pago ? "sim" : "nao"}">${c.pago ? "Pago" : "Pendente"}</span>
     </div>
-
-    <!-- Modal Robô -->
-    <div id="modal-robo" class="modal-backdrop">
-        <div class="modal-box">
-            <h2 class="modal-title">Configurações do Robô</h2>
-            <label class="field-label" for="robo-aviso">Aviso próximo vencimento</label>
-            <textarea id="robo-aviso" rows="3" class="field-textarea" placeholder="Olá {nome}, seu acesso vence em breve..."></textarea>
-            <label class="field-label" for="robo-expirado">Aviso expirado</label>
-            <textarea id="robo-expirado" rows="3" class="field-textarea" placeholder="Olá {nome}, seu acesso venceu..."></textarea>
-            <label class="field-label" for="robo-freq">Envios por dia</label>
-            <select id="robo-freq" class="field-select">
-                <option value="1">1 vez por dia</option>
-                <option value="2">2 vezes por dia</option>
-            </select>
-            <label class="field-label" for="robo-h1">Horário 1</label>
-            <input type="time" id="robo-h1" class="field-input">
-            <label class="field-label" for="robo-h2">Horário 2</label>
-            <input type="time" id="robo-h2" class="field-input">
-            <div class="modal-actions">
-                <button type="button" class="btn-primary" id="btn-salvar-robo">Salvar Configurações</button>
-                <button type="button" class="btn-cancel" data-close="modal-robo">Fechar</button>
-            </div>
-        </div>
+    <div class="acoes">
+      <button class="ab" onclick="acao('editar','${c.id}')"><i>✎</i>Editar</button>
+      <button class="ab" onclick="acao('renovar','${c.id}')"><i>↻</i>Renovar</button>
+      <button class="ab" onclick="acao('pago','${c.id}')"><i>✓</i>${c.pago ? "Desfazer" : "Pago"}</button>
+      <button class="ab" onclick="acao('arquivar','${c.id}')"><i>▣</i>${c.arquivado ? "Voltar" : "Arquivar"}</button>
+      <button class="ab perigo" onclick="acao('excluir','${c.id}')"><i>✕</i>Excluir</button>
     </div>
+  </div>`;
+}
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import {
-            getFirestore,
-            collection,
-            getDocs,
-            addDoc,
-            onSnapshot,
-            doc,
-            updateDoc,
-            deleteDoc,
-            setDoc,
-            getDoc
-        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+window.acao = async (tipo, id) => {
+  const c = clientes.find(x => x.id === id);
+  if (!c) return;
+  const ref = doc(db, "clientes", id);
+  try {
+    if (tipo === "editar") return abrirForm(c);
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyDMQbFBbbKFABCwwTxuESpXsz_Knz-V4FI",
-            authDomain: "meu-gestor-a7d13.firebaseapp.com",
-            projectId: "meu-gestor-a7d13",
-            storageBucket: "meu-gestor-a7d13.firebasestorage.app",
-            messagingSenderId: "1019995087685",
-            appId: "1:1019995087685:web:a063af65a4b7f234b4542c"
-        };
+    if (tipo === "renovar") {
+      if (!await pedir(`Renovar ${c.nome} por mais 30 dias?`)) return;
+      const base = dias(venc(c)) < 0 ? hoje() : parse(venc(c));
+      base.setDate(base.getDate() + 30);
+      const v = ymd(base);
+      await updateDoc(ref, { vencimento: v, dataVencimento: v, pago: false, prolongado: true });
+      return toast("Renovado por 30 dias");
+    }
 
-        const LOCAL_KEY_CLIENTES = "gestor_v15_local_clientes
+    if (tipo === "pago") {
+      const msg = c.pago ? `Marcar ${c.nome} como não pago?` : `Confirmar o pagamento de ${c.nome}?`;
+      if (!await pedir(msg)) return;
+      await updateDoc(ref, { pago: !c.pago });
+      return toast(c.pago ? "Marcado como não pago" : "Pagamento confirmado");
+    }
+
+    if (tipo === "arquivar") {
+      const msg = c.arquivado ? `Desarquivar ${c.nome}?` : `Arquivar ${c.nome}?`;
+      if (!await pedir(msg)) return;
+      await updateDoc(ref, { arquivado: !c.arquivado });
+      return toast(c.arquivado ? "Cliente desarquivado" : "Cliente arquivado");
+    }
+
+    if (tipo === "excluir") {
+      if (!await pedir(`Excluir ${c.nome} permanentemente? Esta ação não pode ser desfeita.`, true)) return;
+      await deleteDoc(ref);
+      return toast("Cliente excluído");
+    }
+  } catch (err) { toast("Erro: " + err.message); }
+};
+
+function abrirForm(c) {
+  editId = c ? c.id : null;
+  $("#tCli").textContent = c ? "Editar cliente" : "Novo cliente";
+  $("#fNome").value = c ? c.nome || "" : "";
+  $("#fPainel").value = c ? c.painel || "" : "";
+  $("#fVenc").value = c ? venc(c) : ymd(new Date());
+  $("#mCli").classList.add("on");
+}
+$("#btnNovo").onclick = () => abrirForm(null);
+$("#btnCancelCli").onclick = () => $("#mCli").classList.remove("on");
+
+$("#formCli").addEventListener("submit", async e => {
+  e.preventDefault();
+  const nome = $("#fNome").value.trim();
+  const v = $("#fVenc").value;
+  const msg = editId ? `Salvar as alterações de ${nome}?` : `Cadastrar o cliente ${nome}?`;
+  if (!await pedir(msg)) return;
+  const dados = { nome, painel: $("#fPainel").value.trim(), vencimento: v, dataVencimento: v };
+  try {
+    if (editId) await updateDoc(doc(db, "clientes", editId), dados);
+    else await addDoc(colRef, { ...dados, data: ymd(new Date()), pago: false, arquivado: false, prolongado: false, dono: "admin" });
+    $("#mCli").classList.remove("on");
+    toast(editId ? "Alterações salvas" : "Cliente cadastrado");
+  } catch (err) { toast("Erro ao salvar: " + err.message); }
+});
+
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  aba = b.dataset.aba;
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+$("#busca").oninput = e => { busca = e.target.value.toLowerCase(); render(); };
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove("on"), 2400);
+}
+</script>
+</body>
+</html>
