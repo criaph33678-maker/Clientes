@@ -34,21 +34,8 @@
 
         body { background-color: var(--bg); color: var(--text); margin: 0; padding: 0; -webkit-font-smoothing: antialiased; overflow: hidden; }
 
-        /* TELA DE LOGIN */
-        .login-container { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; width: 100vw; background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); padding: 20px; position: relative; z-index: 5000; }
-        .login-card { background: #ffffff; padding: 36px 28px; border-radius: 28px; width: 100%; max-width: 320px; text-align: center; border: 1px solid rgba(255,255,255,0.8); box-shadow: var(--shadow-lg); }
-        .login-card h2 { color: var(--text); font-size: 22px; font-weight: 800; margin-top: 0; margin-bottom: 24px; letter-spacing: -0.5px; }
-        .login-card input[type="text"], .login-card input[type="password"] { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--card-brd); background: #f8fafc; color: var(--text); margin-bottom: 14px; outline: none; font-size: 14px; font-weight: 600; transition: border-color 0.2s; }
-        .login-card input:focus { border-color: var(--primary); background: #fff; }
-        .remember-box { display: flex; align-items: center; gap: 10px; color: var(--text-sub); font-size: 13px; margin-bottom: 24px; cursor: pointer; justify-content: flex-start; width: 100%; font-weight: 600; }
-        .remember-box input { accent-color: var(--primary); width: 18px; height: 18px; border-radius: 6px; }
-        
-        .btn-login-3d { background: var(--primary); border: none; color: #fff; width: 100%; padding: 14px; border-radius: 14px; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); transition: transform 0.1s, background 0.2s; }
-        .btn-login-3d:active { transform: scale(0.98); }
-        #login-status { margin-top: 12px; font-size: 12px; font-weight: 700; color: var(--danger); min-height: 16px; word-break: break-word; }
-
-        /* ESTRUTURA DO APP */
-        #app { display: none; height: 100vh; width: 100vw; flex-direction: column; background: var(--bg); }
+        /* ESTRUTURA DO APP (ABERTO DIRETO) */
+        #app { display: flex; height: 100vh; width: 100vw; flex-direction: column; background: var(--bg); }
 
         /* HEADER FIXO NO TOPO */
         .header-fixo { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px; padding-top: calc(env(safe-area-inset-top) + 12px); z-index: 4000; border-bottom: 1px solid var(--card-brd); display: flex; flex-direction: column; gap: 12px; width: 100%; }
@@ -59,7 +46,6 @@
         
         .botoes-header-direita { display: flex; align-items: center; gap: 10px; }
         .btn-robo-config { background: #f1f5f9; border: 1px solid #e2e8f0; font-size: 16px; cursor: pointer; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
-        .btn-sair-input { background: rgba(239, 68, 68, 0.1); border: none; color: var(--danger); font-size: 11px; font-weight: 800; cursor: pointer; padding: 8px 12px; border-radius: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
 
         .stats-topo { font-size: 13px; color: var(--text-sub); font-weight: 700; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; gap: 8px; }
         .stats-topo b { color: var(--primary); font-size: 15px; }
@@ -136,18 +122,6 @@
     </style>
 </head>
 <body>
-
-    <!-- TELA DE LOGIN -->
-    <div id="tela-login" class="login-container">
-        <div class="login-card">
-            <h2>GESTOR BUSINESS</h2>
-            <input type="text" id="u" placeholder="Usuário" autocomplete="username">
-            <input type="password" id="p" placeholder="Senha" autocomplete="current-password">
-            <label class="remember-box"><input type="checkbox" id="remember"> Lembrar meu acesso</label>
-            <button type="button" id="btn-entrar" class="btn-login-3d">ENTRAR</button>
-            <div id="login-status"></div>
-        </div>
-    </div>
 
     <!-- MODAL CONFIGURAÇÃO DO ROBÔ -->
     <div id="modal-robo" class="modal">
@@ -226,7 +200,6 @@
                 <input type="text" id="busca" placeholder="Buscar cliente, painel ou whats..." oninput="window.filtrar()">
                 <div class="botoes-header-direita">
                     <button type="button" class="btn-robo-config" title="Configurar Robô" onclick="window.abrirModalRobo()">⚙️</button>
-                    <button type="button" class="btn-sair-input" onclick="window.confirmarSair()">SAIR</button>
                 </div>
             </div>
 
@@ -261,39 +234,111 @@
         </div>
     </div>
 
-    <script>
-        (function() {
-            function setLoginMsg(texto) {
-                var el = document.getElementById("login-status");
-                if (el) el.textContent = texto || "";
-            }
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-            function setConexaoMsg(texto) {
-                var el = document.getElementById("aviso-conexao");
-                if (el) el.textContent = texto || "";
-            }
+        const firebaseConfig = {
+            apiKey: "AIzaSyDMQbFBbbKFABCwwTxuESpXsz_Knz-V4FI",
+            authDomain: "meu-gestor-a7d13.firebaseapp.com",
+            projectId: "meu-gestor-a7d13",
+            storageBucket: "meu-gestor-a7d13.firebasestorage.app",
+            messagingSenderId: "1019995087685",
+            appId: "1:1019995087685:web:a063af65a4b7f234b4542c"
+        };
 
-            function entrarNoSistema(usuario, senha) {
-                var login = String(usuario || "").toLowerCase().trim();
-                var pass = String(senha || "");
-                if (!login || !pass) {
-                    setLoginMsg("Preencha o usuário e a senha.");
-                    return;
+        const USUARIO_PADRAO = "admin";
+
+        let app = null;
+        let db = null;
+        let dadosRaw = [];
+        let muralRaw = [];
+        let ocultarValores = false;
+        let muralOculto = false;
+
+        function atualizarAvisoConexao(msg) {
+            const el = document.getElementById("aviso-conexao");
+            if (el) el.textContent = msg || "";
+        }
+
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+        } catch (err) {
+            atualizarAvisoConexao("Erro Firebase");
+        }
+
+        function obterValor(obj, ...chaves) {
+            for (const k of chaves) {
+                if (obj && obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+                    return obj[k];
                 }
-                setLoginMsg("");
-                window.__GESTOR_USER__ = login;
+            }
+            return "";
+        }
 
-                try {
-                    var rem = document.getElementById("remember");
-                    if (rem && rem.checked) {
-                        localStorage.setItem("gestor_u", login);
-                        localStorage.setItem("gestor_p", pass);
-                    } else {
-                        localStorage.removeItem("gestor_u");
-                        localStorage.removeItem("gestor_p");
+        function extrairDataISO(val) {
+            if (!val) return "";
+            if (typeof val === "object" && val.seconds) {
+                return new Date(val.seconds * 1000).toISOString().split("T")[0];
+            }
+            const str = String(val).trim();
+            if (str.includes("/")) {
+                const p = str.split("/");
+                if (p.length === 3 && p[2].length === 4) {
+                    return `${p[2]}-${p[1].padStart(2, "0")}-${p[0].padStart(2, "0")}`;
+                }
+            }
+            if (str.includes("-")) {
+                return str.split("T")[0];
+            }
+            return "";
+        }
+
+        function formatarData(val) {
+            const iso = extrairDataISO(val);
+            if (!iso) return "-";
+            const [a, m, d] = iso.split("-");
+            return `${d}/${m}/${a}`;
+        }
+
+        function diasAteData(iso) {
+            if (!iso) return 999;
+            const hoje = new Date();
+            hoje.setHours(0, 0, 0, 0);
+            const alvo = new Date(iso + "T00:00:00");
+            return Math.ceil((alvo - hoje) / (1000 * 60 * 60 * 24));
+        }
+
+        function renderizarMural() {
+            const lista = document.getElementById("lista-mural");
+            if (!lista) return;
+            lista.innerHTML = "";
+            if (!muralRaw.length) {
+                lista.innerHTML = `<div class="card-aviso" style="color:var(--text-sub);">Nenhuma nota no mural.</div>`;
+                return;
+            }
+            muralRaw.forEach((m) => {
+                const div = document.createElement("div");
+                div.className = "card-aviso";
+                div.innerHTML = `
+                    <span>${m.texto || ""}</span>
+                    <button type="button" onclick="window.muralAcao('del', '${m.id}')" style="border:none; background:none; color:var(--danger); font-weight:800; cursor:pointer;">✕</button>
+                `;
+                lista.appendChild(div);
+            });
+        }
+
+        window.muralAcao = async (acao, id = null) => {
+            if (!db) return;
+            try {
+                if (acao === "add") {
+                    const texto = prompt("Digite a nota do mural:");
+                    if (texto && texto.trim()) {
+                        await addDoc(collection(db, "usuarios", USUARIO_PADRAO, "mural"), { texto: texto.trim() });
                     }
-                } catch (_) {}
-
-                var telaLogin = document.getElementById("tela-login");
-                var appEl = document.getElementById("app");
-                if (tel
+                } else if (acao === "del" && id) {
+                    await deleteDoc(doc(db, "usuarios", USUARIO_PADRAO, "mural", id));
+                }
+            } catch (err) {
+                atualizarAvisoConexao("Erro 
