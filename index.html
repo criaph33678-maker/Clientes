@@ -4,239 +4,598 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#ffffff">
-    <title>Gestor Business V15.0 - Modern</title>
-    
+    <meta name="theme-color" content="#090d16">
+    <title>Gestor Business</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-        :root { 
-            --bg: #f8fafc; 
-            --card: #ffffff; 
-            --card-brd: #e2e8f0; 
-            --text: #0f172a; 
-            --text-sub: #64748b;
-            
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --danger: #ef4444;
-            --warning: #eab308;
-            --success: #10b981;
-            
-            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
-            --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
-            --shadow-lg: 0 10px 25px -3px rgba(15, 23, 42, 0.12);
+        :root {
+            --bg: #090d16;
+            --surface: #111827;
+            --surface-2: #192234;
+            --border: #243049;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --ok: #10b981;
+            --warn: #f59e0b;
+            --err: #ef4444;
         }
-        
-        * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }
 
-        body { background-color: var(--bg); color: var(--text); margin: 0; padding: 0; -webkit-font-smoothing: antialiased; overflow: hidden; }
+        * {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-        /* ESTRUTURA DO APP (ABERTO DIRETO) */
-        #app { display: flex; height: 100vh; width: 100vw; flex-direction: column; background: var(--bg); }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+        }
 
-        /* HEADER FIXO NO TOPO */
-        .header-fixo { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px; padding-top: calc(env(safe-area-inset-top) + 12px); z-index: 4000; border-bottom: 1px solid var(--card-brd); display: flex; flex-direction: column; gap: 12px; width: 100%; }
-        
-        .busca-container { background: #f1f5f9; display: flex; align-items: center; padding: 10px 16px; border-radius: 16px; border: 1px solid #e2e8f0; gap: 10px; }
-        .busca-container input { background: none; border: none; color: var(--text); flex: 1; outline: none; font-size: 14px; font-weight: 600; }
-        .busca-container input::placeholder { color: #94a3b8; }
-        
-        .botoes-header-direita { display: flex; align-items: center; gap: 10px; }
-        .btn-robo-config { background: #f1f5f9; border: 1px solid #e2e8f0; font-size: 16px; cursor: pointer; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+        .app-shell {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--bg);
+        }
 
-        .stats-topo { font-size: 13px; color: var(--text-sub); font-weight: 700; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; gap: 8px; }
-        .stats-topo b { color: var(--primary); font-size: 15px; }
-        #aviso-conexao { font-size: 11px; color: var(--danger); font-weight: 700; }
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: calc(env(safe-area-inset-top) + 14px) 16px 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 20;
+        }
 
-        .btn-novo-cliente-topo { background: var(--primary); border: none; color: white; width: 100%; padding: 14px; border-radius: 16px; font-weight: 800; font-size: 13px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
-        .botoes-topo-flex { display: flex; gap: 8px; }
-        .btn-topo-acao { flex: 1; background: #ffffff; border: 1px solid var(--card-brd); color: var(--text); padding: 10px; border-radius: 12px; font-size: 11px; font-weight: 800; cursor: pointer; text-transform: uppercase; box-shadow: var(--shadow-sm); }
-        .btn-topo-pagos { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+        .topbar-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-        /* MURAL */
-        .secao-mural { background: transparent; padding: 0; width: 100%; }
-        .mural-header-toggle { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .btn-add-mural { background: #f1f5f9; border: 1px solid #e2e8f0; color: var(--text); font-size: 11px; text-transform: uppercase; font-weight: 800; cursor: pointer; padding: 8px 12px; border-radius: 10px; flex: 1; }
-        .btn-toggle-mural { background: transparent; border: none; color: var(--text-sub); font-size: 11px; font-weight: 700; padding: 8px; cursor: pointer; }
-        
-        #wrapper-mural-retratil { max-height: 100px; overflow-y: auto; margin-top: 8px; }
-        .card-aviso { background: #ffffff; padding: 10px 14px; border-radius: 12px; margin-bottom: 6px; font-size: 12px; font-weight: 600; border-left: 4px solid var(--primary); color: var(--text); box-shadow: var(--shadow-sm); border-top: 1px solid #f1f5f9; border-right: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .brand-title {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            margin: 0 auto 0 0;
+        }
 
-        /* CONTEÚDO ROLÁVEL */
-        .conteudo-rolavel { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; background: var(--bg); }
-        
-        /* CARDS DOS CLIENTES */
-        .card-cliente { background: var(--card); border: 1px solid var(--card-brd); border-radius: 20px; padding: 18px; margin-bottom: 14px; position: relative; display: flex; flex-direction: column; box-shadow: var(--shadow-md); transition: transform 0.2s, box-shadow 0.2s; }
-        .card-cliente.vencido-border { border: 1.5px solid rgba(239, 68, 68, 0.4) !important; box-shadow: 0 4px 16px rgba(239, 68, 68, 0.08); }
-        .card-cliente.pago-border { border: 1.5px solid rgba(16, 185, 129, 0.6) !important; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.08); }
-        
-        .card-cliente h3 { margin: 0 0 6px 0; font-size: 17px; font-weight: 800; color: var(--text); width: 60%; letter-spacing: -0.3px; }
-        .info-p { font-size: 13px; color: var(--text-sub); margin: 3px 0; font-weight: 500; }
-        .info-p b { color: var(--text); font-weight: 700; }
-        .obs-box { background: #f8fafc; border: 1px dashed #cbd5e1; padding: 10px; border-radius: 10px; font-size: 12px; color: #475569; margin-top: 8px; font-weight: 500; }
-        
-        .card-linha { height: 1px; background: #f1f5f9; margin: 14px 0; border: none; width: 100%; }
+        .sync-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--surface-2);
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
 
-        .container-badges { position: absolute; top: 18px; right: 18px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-        .selo-prolongado { background: #ffedd5; color: #c2410c; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 8px; text-transform: uppercase; border: 1px solid #fed7aa; }
-        
-        .status-vencimento { font-size: 10px; font-weight: 800; padding: 5px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.3px; }
-        .status-vencimento.em-dia { background: #dcfce7; color: #15803d; }
-        .status-vencimento.vence-logo { background: #fef9c3; color: #a16207; }
-        .status-vencimento.vencido { background: #fee2e2; color: #b91c1c; }
-        .status-vencimento.pago-status { background: #d1fae5; color: #065f46; }
+        .sync-badge.ok {
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.35);
+            background: rgba(16, 185, 129, 0.12);
+        }
 
-        /* BOTÕES DE AÇÃO */
-        .flex-botoes-icones { display: flex; gap: 8px; justify-content: flex-end; align-items: center; width: 100%; flex-wrap: wrap; }
-        
-        .btn-icone { width: 40px; height: 40px; border-radius: 12px; border: 1px solid transparent; background: #f8fafc; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; padding: 0; box-shadow: var(--shadow-sm); }
-        
-        .btn-i-renovar { background: #f3e8ff; border-color: #e9d5ff; }
-        .btn-i-editar { background: #fef9c3; border-color: #fef08a; }
-        .btn-i-pago { background: #dcfce7; border-color: #bbf7d0; }
-        .btn-i-prolongar { background: #fff7ed; border-color: #ffedd5; }
-        .btn-i-arquivar { background: #dbeafe; border-color: #bfdbfe; }
-        .btn-i-excluir { background: #fee2e2; border-color: #fecaca; }
+        .sync-badge.err {
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.4);
+            background: rgba(239, 68, 68, 0.14);
+        }
 
-        .btn-icone svg { width: 18px; height: 18px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-        .btn-i-renovar svg { stroke: #9333ea; }
-        .btn-i-editar svg { stroke: #ca8a04; }
-        .btn-i-pago svg { stroke: #16a34a; }
-        .btn-i-prolongar svg { stroke: #ea580c; }
-        .btn-i-arquivar svg { stroke: #2563eb; }
-        .btn-i-excluir svg { stroke: #dc2626; }
+        .icon-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 10px;
+            height: 36px;
+            padding: 0 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
 
-        .btn-icone:active { transform: scale(0.92); }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0 12px;
+        }
 
-        /* MODAIS */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(8px); z-index: 6000; align-items: center; justify-content: center; padding: 20px; }
-        .modal-content { background: #ffffff; width: 100%; max-width: 360px; padding: 28px; border-radius: 24px; box-shadow: var(--shadow-lg); text-align: center; border: 1px solid #f1f5f9; max-height: 90vh; overflow-y: auto; }
-        .modal-content input, .modal-content textarea, .modal-content select { width: 100%; padding: 12px 14px; margin: 8px 0; border-radius: 12px; border: 1px solid var(--card-brd); background: #f8fafc; color: var(--text); font-size: 14px; outline: none; font-weight: 500; }
-        .modal-content input:focus, .modal-content textarea:focus { border-color: var(--primary); background: #fff; }
-        .modal-content label { display: block; text-align: left; font-size: 11px; font-weight: 800; color: var(--text-sub); margin-top: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        .btn-acao-modal { background: var(--primary); border: none; color: #fff; width: 100%; padding: 14px; border-radius: 14px; font-weight: 700; margin-top: 16px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
+        .search-box input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            padding: 11px 4px;
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: var(--muted);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--primary);
+            border: none;
+            color: #fff;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+        }
+
+        .btn-primary:active {
+            background: var(--primary-dark);
+        }
+
+        .sub-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-sec {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 9px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mural-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .mural-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mural-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--muted);
+            letter-spacing: 0.4px;
+        }
+
+        .mural-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .mural-mini-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            padding: 5px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mural-list {
+            margin-top: 8px;
+            max-height: 92px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mural-item {
+            background: var(--surface);
+            border-left: 3px solid var(--primary);
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .mural-del {
+            background: transparent;
+            border: none;
+            color: #fca5a5;
+            font-weight: 800;
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+
+        .content-scroll {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 14px 16px 32px 16px;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .client-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+
+        .client-card.is-vencido {
+            border-color: rgba(239, 68, 68, 0.55);
+        }
+
+        .client-card.is-pago {
+            border-color: rgba(16, 185, 129, 0.55);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .client-name {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            word-break: break-word;
+        }
+
+        .badges {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .pill {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .pill.ok {
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+        }
+
+        .pill.warn {
+            background: rgba(245, 158, 11, 0.18);
+            color: #fcd34d;
+        }
+
+        .pill.err {
+            background: rgba(239, 68, 68, 0.18);
+            color: #fca5a5;
+        }
+
+        .pill.prolong {
+            background: rgba(249, 115, 22, 0.18);
+            color: #fdba74;
+        }
+
+        .meta-line {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 3px 0;
+        }
+
+        .meta-line strong {
+            color: var(--text);
+        }
+
+        .obs-note {
+            margin-top: 8px;
+            background: var(--surface-2);
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 12px;
+            color: #cbd5e1;
+            word-break: break-word;
+        }
+
+        .actions-row {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .act-btn {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 9px;
+            padding: 7px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .act-btn.pago {
+            border-color: rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+        }
+
+        .act-btn.renovar {
+            border-color: rgba(168, 85, 247, 0.45);
+            color: #d8b4fe;
+        }
+
+        .act-btn.prolongar {
+            border-color: rgba(249, 115, 22, 0.45);
+            color: #fdba74;
+        }
+
+        .act-btn.excluir {
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            padding: 36px 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 390px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .modal-title {
+            margin: 0 0 14px 0;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin: 10px 0 4px 0;
+        }
+
+        .field-input, .field-textarea, .field-select {
+            width: 100%;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .modal-actions {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .list-row {
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
     </style>
 </head>
 <body>
-
-    <!-- MODAL CONFIGURAÇÃO DO ROBÔ -->
-    <div id="modal-robo" class="modal">
-        <div class="modal-content">
-            <h2 style="margin-top:0; font-size:18px; font-weight:800; color:var(--text);">⚙️ Configurações do Robô</h2>
-            
-            <label>Mensagem: Próximo Vencimento (2 dias)</label>
-            <textarea id="msg-aviso" rows="3" placeholder="Ex: Olá {nome}, seu acesso vence em 2 dias..."></textarea>
-            
-            <label>Mensagem: Expirado / Dia Crítico</label>
-            <textarea id="msg-expirado" rows="3" placeholder="Ex: Atenção {nome}, seu login expira hoje..."></textarea>
-            
-            <div style="display:flex; gap:10px;">
-                <div style="flex:1;">
-                    <label>Envios por dia</label>
-                    <select id="robo-frequencia">
-                        <option value="1">1 vez por dia</option>
-                        <option value="2">2 vezes por dia</option>
-                    </select>
-                </div>
-            </div>
-            
-            <div style="display:flex; gap:10px;">
-                <div style="flex:1;">
-                    <label>Horário 1</label>
-                    <input type="time" id="hora-disparo-1">
-                </div>
-                <div style="flex:1;">
-                    <label>Horário 2</label>
-                    <input type="time" id="hora-disparo-2">
-                </div>
+    <div id="app" class="app-shell">
+        <header class="topbar">
+            <div class="topbar-row">
+                <h1 class="brand-title">Gestor Business</h1>
+                <span id="sync-badge" class="sync-badge">Iniciando...</span>
+                <button type="button" class="icon-btn" id="btn-ocultar">Ocultar</button>
+                <button type="button" class="icon-btn" id="btn-robo">Robô</button>
             </div>
 
-            <button type="button" class="btn-acao-modal" onclick="window.salvarConfigRobo()">SALVAR CONFIGURAÇÕES</button>
-            <button type="button" onclick="document.getElementById('modal-robo').style.display='none'" style="background:none; border:none; color:var(--text-sub); margin-top:14px; font-weight:700; font-size:12px; cursor:pointer; text-transform:uppercase;">FECHAR</button>
-        </div>
-    </div>
-
-    <!-- MODAL CLIENTE (NOVO / EDITAR) -->
-    <div id="modal-cliente" class="modal">
-        <div class="modal-content">
-            <h2 id="modal-titulo" style="margin-top:0; font-size:18px; font-weight:800;">Novo Cliente</h2>
-            <input type="hidden" id="edit-id">
-            <input type="text" id="cli-nome" placeholder="Nome do Cliente">
-            <input type="text" id="cli-painel" placeholder="Nome do Painel (Ex: unitv, uniplay)">
-            <input type="text" id="cli-whats" placeholder="WhatsApp (Ex: 5548999998888)">
-            <input type="date" id="cli-vencimento">
-            <textarea id="cli-obs" rows="2" placeholder="Observações (Ex: Usa 2 aparelhos, paga via Pix)"></textarea>
-            <button type="button" id="btn-salvar" class="btn-acao-modal" onclick="window.processarCliente()">SALVAR DADOS</button>
-            <button type="button" onclick="window.fecharModal()" style="background:none; border:none; color:var(--text-sub); margin-top:14px; font-weight:700; font-size:12px; cursor:pointer; text-transform:uppercase;">CANCELAR</button>
-        </div>
-    </div>
-
-    <!-- MODAL LISTA DE PAGOS -->
-    <div id="modal-pagos" class="modal">
-        <div class="modal-content">
-            <h2 style="margin-top:0; font-size:18px; font-weight:800; color:var(--success);">Clientes Pagos</h2>
-            <div id="lista-pagos-corpo" style="text-align:left; margin-top:12px; max-height: 50vh; overflow-y: auto;"></div>
-            <button type="button" onclick="document.getElementById('modal-pagos').style.display='none'" class="btn-acao-modal" style="background:#f1f5f9; color:var(--text); box-shadow:none;">FECHAR JANELA</button>
-        </div>
-    </div>
-
-    <!-- MODAL ARQUIVADOS -->
-    <div id="modal-arquivados" class="modal">
-        <div class="modal-content">
-            <h2 style="margin-top:0; font-size:18px; font-weight:800;">Clientes Arquivados</h2>
-            <div id="lista-arquivados-corpo" style="text-align:left; margin-top:12px; max-height: 50vh; overflow-y: auto;"></div>
-            <button type="button" onclick="document.getElementById('modal-arquivados').style.display='none'" class="btn-acao-modal" style="background:#f1f5f9; color:var(--text); box-shadow:none;">FECHAR JANELA</button>
-        </div>
-    </div>
-
-    <!-- APLICATIVO -->
-    <div id="app">
-        <header class="header-fixo">
-            <div class="busca-container">
-                <input type="text" id="busca" placeholder="Buscar cliente, painel ou whats..." oninput="window.filtrar()">
-                <div class="botoes-header-direita">
-                    <button type="button" class="btn-robo-config" title="Configurar Robô" onclick="window.abrirModalRobo()">⚙️</button>
-                </div>
+            <div class="search-box">
+                <input type="search" id="busca" placeholder="Buscar cliente, painel ou WhatsApp...">
             </div>
 
-            <div class="stats-topo">
-                <span id="contagem"></span>
-                <span id="aviso-conexao"></span>
-                <span id="btn-ocultar-olho" style="cursor:pointer;" onclick="window.toggleOcultarStatus()">👁️</span>
+            <button type="button" class="btn-primary" id="btn-novo">+ Adicionar Cliente</button>
+
+            <div class="sub-actions">
+                <button type="button" class="btn-sec" id="btn-pagos">Pagos (0)</button>
+                <button type="button" class="btn-sec" id="btn-arquivados">Arquivados (0)</button>
             </div>
 
-            <button type="button" class="btn-novo-cliente-topo" onclick="window.abrirModalAdd()">+ Adicionar Cliente</button>
-            
-            <div class="botoes-topo-flex">
-                <button type="button" class="btn-topo-acao btn-topo-pagos" id="btn-aba-pagos" onclick="window.abrirModalPagos()">Pagos (0)</button>
-                <button type="button" class="btn-topo-acao" id="btn-aba-arquivados" onclick="window.abrirModalArquivados()">Arquivados (0)</button>
+            <div class="mural-box">
+                <div class="mural-head">
+                    <span class="mural-title">Mural de Avisos</span>
+                    <div class="mural-controls">
+                        <button type="button" class="mural-mini-btn" id="btn-add-nota">+ Nota</button>
+                        <button type="button" class="mural-mini-btn" id="btn-toggle-mural">Ocultar</button>
+                    </div>
+                </div>
+                <div id="mural-list" class="mural-list"></div>
             </div>
-
-            <!-- MURAL INTEGRADO -->
-            <section class="secao-mural">
-                <div class="mural-header-toggle">
-                    <button type="button" class="btn-add-mural" onclick="window.muralAcao('add')">+ Nota no Mural</button>
-                    <button type="button" class="btn-toggle-mural" id="btn-hide-mural" onclick="window.toggleMuralVisivel()">Ocultar Mural</button>
-                </div>
-                <div id="wrapper-mural-retratil">
-                    <div id="lista-mural"></div>
-                </div>
-            </section>
         </header>
 
-        <!-- CONTAINER EXCLUSIVO PARA ROLAGEM -->
-        <div class="conteudo-rolavel">
-            <section class="lista-clientes" id="lista-corpo"></section>
+        <main class="content-scroll">
+            <div class="stats-bar">
+                <span id="contador">Clientes ativos: 0</span>
+                <span id="resumo-venc"></span>
+            </div>
+            <div id="lista-clientes"></div>
+        </main>
+    </div>
+
+    <!-- Modal Cliente -->
+    <div id="modal-cliente" class="modal-backdrop">
+        <div class="modal-box">
+            <h2 id="titulo-modal-cliente" class="modal-title">Novo Cliente</h2>
+            <input type="hidden" id="cli-id">
+            <label class="field-label" for="cli-nome">Nome</label>
+            <input type="text" id="cli-nome" class="field-input" placeholder="Nome do cliente">
+            <label class="field-label" for="cli-painel">Painel / Serviço</label>
+            <input type="text" id="cli-painel" class="field-input" placeholder="Ex: unitv, uniplay">
+            <label class="field-label" for="cli-whats">WhatsApp</label>
+            <input type="text" id="cli-whats" class="field-input" placeholder="Ex: 5548999998888">
+            <label class="field-label" for="cli-venc">Vencimento</label>
+            <input type="date" id="cli-venc" class="field-input">
+            <label class="field-label" for="cli-obs">Observações</label>
+            <textarea id="cli-obs" rows="2" class="field-textarea" placeholder="Detalhes, telas, pagamento..."></textarea>
+            <div class="modal-actions">
+                <button type="button" class="btn-primary" id="btn-salvar-cliente">Salvar</button>
+                <button type="button" class="btn-cancel" data-close="modal-cliente">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pagos -->
+    <div id="modal-pagos" class="modal-backdrop">
+        <div class="modal-box">
+            <h2 class="modal-title">Clientes Pagos</h2>
+            <div id="corpo-pagos"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" data-close="modal-pagos">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Arquivados -->
+    <div id="modal-arquivados" class="modal-backdrop">
+        <div class="modal-box">
+            <h2 class="modal-title">Clientes Arquivados</h2>
+            <div id="corpo-arquivados"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" data-close="modal-arquivados">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Robô -->
+    <div id="modal-robo" class="modal-backdrop">
+        <div class="modal-box">
+            <h2 class="modal-title">Configurações do Robô</h2>
+            <label class="field-label" for="robo-aviso">Aviso próximo vencimento</label>
+            <textarea id="robo-aviso" rows="3" class="field-textarea" placeholder="Olá {nome}, seu acesso vence em breve..."></textarea>
+            <label class="field-label" for="robo-expirado">Aviso expirado</label>
+            <textarea id="robo-expirado" rows="3" class="field-textarea" placeholder="Olá {nome}, seu acesso venceu..."></textarea>
+            <label class="field-label" for="robo-freq">Envios por dia</label>
+            <select id="robo-freq" class="field-select">
+                <option value="1">1 vez por dia</option>
+                <option value="2">2 vezes por dia</option>
+            </select>
+            <label class="field-label" for="robo-h1">Horário 1</label>
+            <input type="time" id="robo-h1" class="field-input">
+            <label class="field-label" for="robo-h2">Horário 2</label>
+            <input type="time" id="robo-h2" class="field-input">
+            <div class="modal-actions">
+                <button type="button" class="btn-primary" id="btn-salvar-robo">Salvar Configurações</button>
+                <button type="button" class="btn-cancel" data-close="modal-robo">Fechar</button>
+            </div>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            onSnapshot,
+            doc,
+            updateDoc,
+            deleteDoc,
+            setDoc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDMQbFBbbKFABCwwTxuESpXsz_Knz-V4FI",
@@ -247,28 +606,22 @@
             appId: "1:1019995087685:web:a063af65a4b7f234b4542c"
         };
 
-        const USUARIO_PADRAO = "admin";
+        const USUARIO_PASTA = "admin";
 
-        let app = null;
         let db = null;
-        let dadosRaw = [];
-        let muralRaw = [];
-        let ocultarValores = false;
-        let muralOculto = false;
+        let clientes = [];
+        let notas = [];
+        let ocultarDados = false;
+        let muralEscondido = false;
 
-        function atualizarAvisoConexao(msg) {
-            const el = document.getElementById("aviso-conexao");
-            if (el) el.textContent = msg || "";
+        function setSyncStatus(texto, tipo) {
+            const el = document.getElementById("sync-badge");
+            if (!el) return;
+            el.textContent = texto;
+            el.className = "sync-badge" + (tipo ? " " + tipo : "");
         }
 
-        try {
-            app = initializeApp(firebaseConfig);
-            db = getFirestore(app);
-        } catch (err) {
-            atualizarAvisoConexao("Erro Firebase");
-        }
-
-        function obterValor(obj, ...chaves) {
+        function lerCampo(obj, chaves) {
             for (const k of chaves) {
                 if (obj && obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
                     return obj[k];
@@ -277,68 +630,31 @@
             return "";
         }
 
-        function extrairDataISO(val) {
+        function toISO(val) {
             if (!val) return "";
             if (typeof val === "object" && val.seconds) {
-                return new Date(val.seconds * 1000).toISOString().split("T")[0];
+                return new Date(val.seconds * 1000).toISOString().slice(0, 10);
             }
-            const str = String(val).trim();
-            if (str.includes("/")) {
-                const p = str.split("/");
-                if (p.length === 3 && p[2].length === 4) {
-                    return `${p[2]}-${p[1].padStart(2, "0")}-${p[0].padStart(2, "0")}`;
-                }
+            const s = String(val).trim();
+            if (/^\d{2}\/\d{2}\/\d{4}$/.test(s)) {
+                const [d, m, a] = s.split("/");
+                return `${a}-${m}-${d}`;
             }
-            if (str.includes("-")) {
-                return str.split("T")[0];
+            if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+                return s.slice(0, 10);
             }
             return "";
         }
 
-        function formatarData(val) {
-            const iso = extrairDataISO(val);
+        function formatBR(val) {
+            const iso = toISO(val);
             if (!iso) return "-";
             const [a, m, d] = iso.split("-");
             return `${d}/${m}/${a}`;
         }
 
-        function diasAteData(iso) {
-            if (!iso) return 999;
+        function calcDias(iso) {
+            if (!iso) return 9999;
             const hoje = new Date();
             hoje.setHours(0, 0, 0, 0);
-            const alvo = new Date(iso + "T00:00:00");
-            return Math.ceil((alvo - hoje) / (1000 * 60 * 60 * 24));
-        }
-
-        function renderizarMural() {
-            const lista = document.getElementById("lista-mural");
-            if (!lista) return;
-            lista.innerHTML = "";
-            if (!muralRaw.length) {
-                lista.innerHTML = `<div class="card-aviso" style="color:var(--text-sub);">Nenhuma nota no mural.</div>`;
-                return;
-            }
-            muralRaw.forEach((m) => {
-                const div = document.createElement("div");
-                div.className = "card-aviso";
-                div.innerHTML = `
-                    <span>${m.texto || ""}</span>
-                    <button type="button" onclick="window.muralAcao('del', '${m.id}')" style="border:none; background:none; color:var(--danger); font-weight:800; cursor:pointer;">✕</button>
-                `;
-                lista.appendChild(div);
-            });
-        }
-
-        window.muralAcao = async (acao, id = null) => {
-            if (!db) return;
-            try {
-                if (acao === "add") {
-                    const texto = prompt("Digite a nota do mural:");
-                    if (texto && texto.trim()) {
-                        await addDoc(collection(db, "usuarios", USUARIO_PADRAO, "mural"), { texto: texto.trim() });
-                    }
-                } else if (acao === "del" && id) {
-                    await deleteDoc(doc(db, "usuarios", USUARIO_PADRAO, "mural", id));
-                }
-            } catch (err) {
-                atualizarAvisoConexao("Erro 
+            const alvo = new Date(iso + "T00
