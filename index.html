@@ -82,7 +82,7 @@
             background: var(--surface-2);
             color: var(--muted);
             border: 1px solid var(--border);
-            max-width: 220px;
+            max-width: 230px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -214,7 +214,7 @@
 
         .mural-list {
             margin-top: 8px;
-            max-height: 84px;
+            max-height: 80px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -274,6 +274,23 @@
 
         .diag-box strong {
             color: var(--text);
+        }
+
+        .path-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .path-form input {
+            flex: 1;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 12px;
+            outline: none;
         }
 
         .client-card {
@@ -408,7 +425,7 @@
         .empty-state {
             text-align: center;
             color: var(--muted);
-            padding: 24px 12px;
+            padding: 20px 12px;
             font-size: 13px;
             font-weight: 600;
         }
@@ -499,7 +516,7 @@
         <header class="topbar">
             <div class="topbar-row">
                 <h1 class="brand-title">Gestor Business</h1>
-                <span id="sync-badge" class="sync-badge">Buscando banco...</span>
+                <span id="sync-badge" class="sync-badge">Verificando...</span>
                 <button type="button" class="icon-btn" id="btn-recarregar">Atualizar</button>
                 <button type="button" class="icon-btn" id="btn-ocultar">Ocultar</button>
                 <button type="button" class="icon-btn" id="btn-robo">Robô</button>
@@ -531,9 +548,17 @@
         <main class="content-scroll">
             <div class="stats-bar">
                 <span id="contador">Clientes ativos: 0</span>
-                <span id="caminho-ativo">Caminho: -</span>
+                <span id="caminho-ativo">Fonte: -</span>
             </div>
-            <div id="diagnostico" class="diag-box" style="display:none;"></div>
+
+            <div id="diagnostico" class="diag-box">
+                <strong>Diagnóstico de conexão:</strong> <span id="diag-texto">Consultando Firestore (projeto meu-gestor-a7d13)...</span>
+                <div class="path-form">
+                    <input type="text" id="input-caminho-custom" placeholder="Ex: usuarios/seu_login/clientes ou clientes">
+                    <button type="button" class="icon-btn" id="btn-usar-caminho">Buscar</button>
+                </div>
+            </div>
+
             <div id="lista-clientes"></div>
         </main>
     </div>
@@ -630,28 +655,4 @@
             appId: "1:1019995087685:web:a063af65a4b7f234b4542c"
         };
 
-        let db = null;
-        let clientes = [];
-        let notas = [];
-        let caminhoClientes = ["usuarios", "admin", "clientes"];
-        let caminhoMural = ["usuarios", "admin", "mural"];
-        let caminhoConfig = ["usuarios", "admin", "config", "robo"];
-        let ocultarDados = false;
-        let muralEscondido = false;
-        let unsubClientes = null;
-        let unsubMural = null;
-
-        function setSyncStatus(texto, tipo) {
-            const el = document.getElementById("sync-badge");
-            if (!el) return;
-            el.textContent = texto;
-            el.title = texto;
-            el.className = "sync-badge" + (tipo ? " " + tipo : "");
-        }
-
-        function setCaminhoLabel(txt) {
-            const el = document.getElementById("caminho-ativo");
-            if (el) el.textContent = txt;
-        }
-
-        function setDiagnostico(html)
+        const LOCAL_KEY_CLIENTES = "gestor_v15_local_clientes
