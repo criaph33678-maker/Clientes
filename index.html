@@ -51,7 +51,7 @@
         #app { display: none; height: 100vh; width: 100vw; flex-direction: column; background: var(--bg); }
 
         /* HEADER FIXO NO TOPO */
-        .header-fixo { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px; padding-top: calc(env(safe-area-inset-top) + 12px); z-index: 4000; border-bottom: 1px solid var(--card-brd); display: flex; flex-direction: column; gap: 12px; width: 100%; }
+        .header-fixo { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px; padding-top: calc(env(safe-area-inset-top) + 12px); z-index: 4000; border-bottom: 1px solid var(--card-brd); display: flex; flex-direction: column; gap: 12px; width: 100%; }
         
         .busca-container { background: #f1f5f9; display: flex; align-items: center; padding: 10px 16px; border-radius: 16px; border: 1px solid #e2e8f0; gap: 10px; }
         .busca-container input { background: none; border: none; color: var(--text); flex: 1; outline: none; font-size: 14px; font-weight: 600; }
@@ -61,8 +61,9 @@
         .btn-robo-config { background: #f1f5f9; border: 1px solid #e2e8f0; font-size: 16px; cursor: pointer; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
         .btn-sair-input { background: rgba(239, 68, 68, 0.1); border: none; color: var(--danger); font-size: 11px; font-weight: 800; cursor: pointer; padding: 8px 12px; border-radius: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
 
-        .stats-topo { font-size: 13px; color: var(--text-sub); font-weight: 700; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+        .stats-topo { font-size: 13px; color: var(--text-sub); font-weight: 700; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; gap: 8px; }
         .stats-topo b { color: var(--primary); font-size: 15px; }
+        #aviso-conexao { font-size: 11px; color: var(--danger); font-weight: 700; }
 
         .btn-novo-cliente-topo { background: var(--primary); border: none; color: white; width: 100%; padding: 14px; border-radius: 16px; font-weight: 800; font-size: 13px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
         .botoes-topo-flex { display: flex; gap: 8px; }
@@ -231,6 +232,7 @@
 
             <div class="stats-topo">
                 <span id="contagem"></span>
+                <span id="aviso-conexao"></span>
                 <span id="btn-ocultar-olho" style="cursor:pointer;" onclick="window.toggleOcultarStatus()">👁️</span>
             </div>
 
@@ -259,516 +261,39 @@
         </div>
     </div>
 
-    <!-- SCRIPT DE EMERGÊNCIA (NÃO DEPENDE DE MÓDULO EXTERNO PARA ABRIR A TELA) -->
     <script>
         (function() {
-            function mostrarErroLogin(msg) {
+            function setLoginMsg(texto) {
                 var el = document.getElementById("login-status");
-                if (el) el.innerText = msg || "";
+                if (el) el.textContent = texto || "";
             }
 
-            function abrirAppImediato(login, pass) {
-                try {
-                    window.__GESTOR_USER__ = login;
-                    var rem = document.getElementById("remember");
-                    if (rem && rem.checked) {
-                        try {
-                            localStorage.setItem("gestor_u", login);
-                            localStorage.setItem("gestor_p", pass);
-                        } catch (_) {}
-                    }
-                    var telaLogin = document.getElementById("tela-login");
-                    var appEl = document.getElementById("app");
-                    if (telaLogin) {
-                        telaLogin.style.setProperty("display", "none", "important");
-                    }
-                    if (appEl) {
-                        appEl.style.setProperty("display", "flex", "important");
-                    }
-                    if (typeof window.__INICIAR_FIREBASE_APP__ === "function") {
-                        window.__INICIAR_FIREBASE_APP__(login, pass);
-                    }
-                    if (typeof window.filtrar === "function") {
-                        window.filtrar();
-                    }
-                } catch (err) {
-                    mostrarErroLogin("Falha ao abrir painel: " + err.message);
-                }
+            function setConexaoMsg(texto) {
+                var el = document.getElementById("aviso-conexao");
+                if (el) el.textContent = texto || "";
             }
 
-            function dispararLogin() {
-                var uInput = document.getElementById("u");
-                var pInput = document.getElementById("p");
-                var login = uInput ? String(uInput.value || "").toLowerCase().trim() : "";
-                var pass = pInput ? String(pInput.value || "") : "";
-
+            function entrarNoSistema(usuario, senha) {
+                var login = String(usuario || "").toLowerCase().trim();
+                var pass = String(senha || "");
                 if (!login || !pass) {
-                    mostrarErroLogin("Preencha o usuário e a senha.");
+                    setLoginMsg("Preencha o usuário e a senha.");
                     return;
                 }
-                mostrarErroLogin("");
-                abrirAppImediato(login, pass);
-            }
-
-            window.logar = dispararLogin;
-
-            window.addEventListener("error", function(e) {
-                mostrarErroLogin("Erro na página: " + (e.message || "desconhecido"));
-            });
-
-            window.addEventListener("unhandledrejection", function(e) {
-                var motivo = e.reason && e.reason.message ? e.reason.message : String(e.reason || "erro");
-                mostrarErroLogin("Erro de conexão/dados: " + motivo);
-            });
-
-            document.addEventListener("DOMContentLoaded", function() {
-                var btn = document.getElementById("btn-entrar");
-                if (btn) {
-                    btn.addEventListener("click", function(ev) {
-                        ev.preventDefault();
-                        dispararLogin();
-                    });
-                }
-                var uInput = document.getElementById("u");
-                var pInput = document.getElementById("p");
-                if (uInput) {
-                    uInput.addEventListener("keydown", function(ev) {
-                        if (ev.key === "Enter") { ev.preventDefault(); dispararLogin(); }
-                    });
-                }
-                if (pInput) {
-                    pInput.addEventListener("keydown", function(ev) {
-                        if (ev.key === "Enter") { ev.preventDefault(); dispararLogin(); }
-                    });
-                }
+                setLoginMsg("");
+                window.__GESTOR_USER__ = login;
 
                 try {
-                    var savedU = localStorage.getItem("gestor_u");
-                    var savedP = localStorage.getItem("gestor_p");
-                    if (savedU && savedP) {
-                        if (uInput) uInput.value = savedU;
-                        if (pInput) pInput.value = savedP;
-                        var rem = document.getElementById("remember");
-                        if (rem) rem.checked = true;
-                        abrirAppImediato(String(savedU).toLowerCase().trim(), String(savedP));
+                    var rem = document.getElementById("remember");
+                    if (rem && rem.checked) {
+                        localStorage.setItem("gestor_u", login);
+                        localStorage.setItem("gestor_p", pass);
+                    } else {
+                        localStorage.removeItem("gestor_u");
+                        localStorage.removeItem("gestor_p");
                     }
                 } catch (_) {}
-            });
-        })();
-    </script>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyDMQbFBbbKFABCwwTxuESpXsz_Knz-V4FI",
-            authDomain: "meu-gestor-a7d13.firebaseapp.com",
-            projectId: "meu-gestor-a7d13",
-            storageBucket: "meu-gestor-a7d13.firebasestorage.app",
-            messagingSenderId: "1019995087685",
-            appId: "1:1019995087685:web:a063af65a4b7f234b4542c"
-        };
-
-        let app = null;
-        let db = null;
-        let dadosRaw = [];
-        let muralRaw = [];
-        let logado = null;
-        let ocultarValores = false;
-        let muralOculto = false;
-        let unsubClientes = null;
-        let unsubMural = null;
-
-        try {
-            app = initializeApp(firebaseConfig);
-            db = getFirestore(app);
-        } catch (e) {
-            console.warn("Erro Firebase:", e);
-        }
-
-        function obterValor(obj, ...chaves) {
-            for (const k of chaves) {
-                if (obj && obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
-                    return obj[k];
-                }
-            }
-            return "";
-        }
-
-        function extrairDataISO(val) {
-            if (!val) return "";
-            if (typeof val === "object" && val.seconds) {
-                return new Date(val.seconds * 1000).toISOString().split("T")[0];
-            }
-            const str = String(val).trim();
-            if (str.includes("/")) {
-                const p = str.split("/");
-                if (p.length === 3 && p[2].length === 4) {
-                    return `${p[2]}-${p[1].padStart(2, "0")}-${p[0].padStart(2, "0")}`;
-                }
-            }
-            if (str.includes("-")) {
-                return str.split("T")[0];
-            }
-            return "";
-        }
-
-        function formatarData(val) {
-            const iso = extrairDataISO(val);
-            if (!iso) return "-";
-            const [a, m, d] = iso.split("-");
-            return `${d}/${m}/${a}`;
-        }
-
-        function diasAteData(iso) {
-            if (!iso) return 999;
-            const hoje = new Date();
-            hoje.setHours(0, 0, 0, 0);
-            const alvo = new Date(iso + "T00:00:00");
-            return Math.ceil((alvo - hoje) / (1000 * 60 * 60 * 24));
-        }
-
-        window.__INICIAR_FIREBASE_APP__ = async (login, pass) => {
-            logado = login;
-            if (!db) return;
-
-            try {
-                const userRef = doc(db, "usuarios", login);
-                const snap = await getDoc(userRef);
-                if (!snap.exists()) {
-                    await setDoc(userRef, { usuario: login, senha: pass, criadoEm: new Date().toISOString() }, { merge: true });
-                }
-            } catch (e) {
-                console.warn("Aviso ao verificar usuário:", e);
-            }
-
-            if (unsubClientes) unsubClientes();
-            if (unsubMural) unsubMural();
-
-            try {
-                unsubClientes = onSnapshot(collection(db, "usuarios", logado, "clientes"), (snap) => {
-                    dadosRaw = [];
-                    snap.forEach((d) => dadosRaw.push({ id: d.id, ...d.data() }));
-                    window.filtrar();
-                }, (err) => {
-                    console.warn("Erro ao ler clientes:", err);
-                });
-
-                unsubMural = onSnapshot(collection(db, "usuarios", logado, "mural"), (snap) => {
-                    muralRaw = [];
-                    snap.forEach((d) => muralRaw.push({ id: d.id, ...d.data() }));
-                    renderizarMural();
-                }, (err) => {
-                    console.warn("Erro ao carregar mural:", err);
-                });
-            } catch (e) {
-                console.warn("Erro listeners:", e);
-            }
-        };
-
-        window.addEventListener("DOMContentLoaded", () => {
-            try {
-                if (localStorage.getItem("mural_oculto") === "true") {
-                    muralOculto = true;
-                    const el = document.getElementById("wrapper-mural-retratil");
-                    if (el) el.style.display = "none";
-                    const btn = document.getElementById("btn-hide-mural");
-                    if (btn) btn.innerText = "Exibir Mural";
-                }
-            } catch (_) {}
-            if (window.__GESTOR_USER__) {
-                window.__INICIAR_FIREBASE_APP__(window.__GESTOR_USER__, "");
-            }
-        });
-
-        function renderizarMural() {
-            const lista = document.getElementById("lista-mural");
-            if (!lista) return;
-            lista.innerHTML = "";
-            if (!muralRaw.length) {
-                lista.innerHTML = `<div class="card-aviso" style="color:var(--text-sub);">Nenhuma nota no mural.</div>`;
-                return;
-            }
-            muralRaw.forEach((m) => {
-                const div = document.createElement("div");
-                div.className = "card-aviso";
-                div.innerHTML = `
-                    <span>${m.texto || ""}</span>
-                    <button type="button" onclick="window.muralAcao('del', '${m.id}')" style="border:none; background:none; color:var(--danger); font-weight:800; cursor:pointer;">✕</button>
-                `;
-                lista.appendChild(div);
-            });
-        }
-
-        window.muralAcao = async (acao, id = null) => {
-            if (!logado || !db) return;
-            if (acao === "add") {
-                const texto = prompt("Digite a nota do mural:");
-                if (texto && texto.trim()) {
-                    await addDoc(collection(db, "usuarios", logado, "mural"), { texto: texto.trim() });
-                }
-            } else if (acao === "del" && id) {
-                await deleteDoc(doc(db, "usuarios", logado, "mural", id));
-            }
-        };
-
-        window.toggleMuralVisivel = () => {
-            muralOculto = !muralOculto;
-            try { localStorage.setItem("mural_oculto", String(muralOculto)); } catch (_) {}
-            document.getElementById("wrapper-mural-retratil").style.display = muralOculto ? "none" : "block";
-            document.getElementById("btn-hide-mural").innerText = muralOculto ? "Exibir Mural" : "Ocultar Mural";
-        };
-
-        window.toggleOcultarStatus = () => {
-            ocultarValores = !ocultarValores;
-            window.filtrar();
-        };
-
-        window.filtrar = () => {
-            const buscaEl = document.getElementById("busca");
-            const termo = buscaEl ? String(buscaEl.value || "").toLowerCase().trim() : "";
-            const ativos = dadosRaw.filter((c) => !c.arquivado);
-            const pagos = ativos.filter((c) => Boolean(c.pago));
-            const arquivados = dadosRaw.filter((c) => Boolean(c.arquivado));
-
-            const btnPagos = document.getElementById("btn-aba-pagos");
-            const btnArq = document.getElementById("btn-aba-arquivados");
-            const contagemEl = document.getElementById("contagem");
-            if (btnPagos) btnPagos.innerText = `Pagos (${pagos.length})`;
-            if (btnArq) btnArq.innerText = `Arquivados (${arquivados.length})`;
-            if (contagemEl) contagemEl.innerHTML = `Clientes ativos: <b>${ativos.length}</b>`;
-
-            const filtrados = ativos.filter((c) => {
-                const nome = String(obterValor(c, "nome", "cliente", "name")).toLowerCase();
-                const painel = String(obterValor(c, "painel", "servico")).toLowerCase();
-                const whats = String(obterValor(c, "whats", "whatsapp", "telefone")).toLowerCase();
-                return !termo || nome.includes(termo) || painel.includes(termo) || whats.includes(termo);
-            });
-
-            filtrados.sort((a, b) => {
-                const dA = diasAteData(extrairDataISO(obterValor(a, "vencimento", "dataVencimento")));
-                const dB = diasAteData(extrairDataISO(obterValor(b, "vencimento", "dataVencimento")));
-                return dA - dB;
-            });
-
-            const corpo = document.getElementById("lista-corpo");
-            if (!corpo) return;
-            corpo.innerHTML = "";
-
-            if (!filtrados.length) {
-                corpo.innerHTML = `<p style="text-align:center; color:var(--text-sub); margin-top:32px; font-weight:600;">Nenhum cliente encontrado.</p>`;
-                return;
-            }
-
-            filtrados.forEach((c) => {
-                const nome = obterValor(c, "nome", "cliente", "name") || "Sem nome";
-                const painel = obterValor(c, "painel", "servico") || "-";
-                const whats = obterValor(c, "whats", "whatsapp", "telefone") || "-";
-                const obs = obterValor(c, "obs", "observacao") || "";
-                const vencRaw = obterValor(c, "vencimento", "dataVencimento");
-                const dias = diasAteData(extrairDataISO(vencRaw));
-
-                let badgeClass = "em-dia";
-                let badgeText = "EM DIA";
-                let borderExtra = "";
-
-                if (c.pago) {
-                    badgeClass = "pago-status";
-                    badgeText = "PAGO";
-                    borderExtra = "pago-border";
-                } else if (dias < 0) {
-                    badgeClass = "vencido";
-                    badgeText = "VENCIDO";
-                    borderExtra = "vencido-border";
-                } else if (dias <= 3) {
-                    badgeClass = "vence-logo";
-                    badgeText = dias === 0 ? "VENCE HOJE" : `VENCE EM ${dias}D`;
-                }
-
-                const card = document.createElement("div");
-                card.className = `card-cliente ${borderExtra}`;
-                card.innerHTML = `
-                    <div class="container-badges">
-                        <span class="status-vencimento ${badgeClass}">${ocultarValores ? "•••" : badgeText}</span>
-                        ${c.prolongado ? `<span class="selo-prolongado">Prolongado</span>` : ""}
-                    </div>
-                    <h3>${nome}</h3>
-                    <div class="info-p">Painel: <b>${painel}</b></div>
-                    <div class="info-p">Vencimento: <b>${ocultarValores ? "••/••/••••" : formatarData(vencRaw)}</b></div>
-                    <div class="info-p">WhatsApp: <b>${whats}</b></div>
-                    ${obs ? `<div class="obs-box">${obs}</div>` : ""}
-                    <div class="card-linha"></div>
-                    <div class="flex-botoes-icones">
-                        <button type="button" class="btn-icone btn-i-renovar" title="Renovar +1 mês" onclick="window.acaoCliente('${c.id}', 'renovar')">
-                            <svg viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                        </button>
-                        <button type="button" class="btn-icone btn-i-pago" title="Marcar/Desmarcar Pago" onclick="window.acaoCliente('${c.id}', 'pago')">
-                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                        </button>
-                        <button type="button" class="btn-icone btn-i-prolongar" title="Prolongar +3 dias" onclick="window.acaoCliente('${c.id}', 'prolongar')">
-                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 16 14 14"/></svg>
-                        </button>
-                        <button type="button" class="btn-icone btn-i-editar" title="Editar" onclick="window.acaoCliente('${c.id}', 'editar')">
-                            <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 2 2h14a2 2 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                        </button>
-                        <button type="button" class="btn-icone btn-i-arquivar" title="Arquivar" onclick="window.acaoCliente('${c.id}', 'arquivar')">
-                            <svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
-                        </button>
-                        <button type="button" class="btn-icone btn-i-excluir" title="Excluir" onclick="window.acaoCliente('${c.id}', 'excluir')">
-                            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                        </button>
-                    </div>
-                `;
-                corpo.appendChild(card);
-            });
-        };
-
-        window.abrirModalAdd = () => {
-            document.getElementById("modal-titulo").innerText = "Novo Cliente";
-            document.getElementById("edit-id").value = "";
-            document.getElementById("cli-nome").value = "";
-            document.getElementById("cli-painel").value = "";
-            document.getElementById("cli-whats").value = "";
-            document.getElementById("cli-vencimento").value = "";
-            document.getElementById("cli-obs").value = "";
-            document.getElementById("modal-cliente").style.display = "flex";
-        };
-
-        window.fecharModal = () => {
-            document.getElementById("modal-cliente").style.display = "none";
-        };
-
-        window.processarCliente = async () => {
-            if (!logado || !db) return;
-            const id = document.getElementById("edit-id").value;
-            const nome = document.getElementById("cli-nome").value.trim();
-            const painel = document.getElementById("cli-painel").value.trim();
-            const whats = document.getElementById("cli-whats").value.trim();
-            const vencimento = document.getElementById("cli-vencimento").value;
-            const obs = document.getElementById("cli-obs").value.trim();
-
-            if (!nome || !vencimento) {
-                return alert("Informe o nome e a data de vencimento.");
-            }
-
-            const payload = { nome, painel, whats, vencimento, dataVencimento: vencimento, obs };
-            if (id) {
-                await updateDoc(doc(db, "usuarios", logado, "clientes", id), payload);
-            } else {
-                await addDoc(collection(db, "usuarios", logado, "clientes"), {
-                    ...payload,
-                    pago: false,
-                    arquivado: false,
-                    prolongado: false
-                });
-            }
-            window.fecharModal();
-        };
-
-        window.acaoCliente = async (id, acao) => {
-            if (!logado || !db) return;
-            const cli = dadosRaw.find((x) => x.id === id);
-            if (!cli) return;
-            const ref = doc(db, "usuarios", logado, "clientes", id);
-
-            if (acao === "editar") {
-                document.getElementById("modal-titulo").innerText = "Editar Cliente";
-                document.getElementById("edit-id").value = cli.id;
-                document.getElementById("cli-nome").value = obterValor(cli, "nome", "cliente", "name");
-                document.getElementById("cli-painel").value = obterValor(cli, "painel", "servico");
-                document.getElementById("cli-whats").value = obterValor(cli, "whats", "whatsapp", "telefone");
-                document.getElementById("cli-vencimento").value = extrairDataISO(obterValor(cli, "vencimento", "dataVencimento"));
-                document.getElementById("cli-obs").value = obterValor(cli, "obs", "observacao");
-                document.getElementById("modal-cliente").style.display = "flex";
-            } else if (acao === "pago") {
-                await updateDoc(ref, { pago: !cli.pago });
-            } else if (acao === "prolongar") {
-                const base = extrairDataISO(obterValor(cli, "vencimento", "dataVencimento")) || new Date().toISOString().split("T")[0];
-                const d = new Date(base + "T00:00:00");
-                d.setDate(d.getDate() + 3);
-                const nova = d.toISOString().split("T")[0];
-                await updateDoc(ref, { vencimento: nova, dataVencimento: nova, prolongado: true });
-            } else if (acao === "renovar") {
-                const base = extrairDataISO(obterValor(cli, "vencimento", "dataVencimento")) || new Date().toISOString().split("T")[0];
-                const d = new Date(base + "T00:00:00");
-                d.setMonth(d.getMonth() + 1);
-                const nova = d.toISOString().split("T")[0];
-                await updateDoc(ref, { vencimento: nova, dataVencimento: nova, pago: false, prolongado: false });
-            } else if (acao === "arquivar") {
-                await updateDoc(ref, { arquivado: true });
-            } else if (acao === "excluir") {
-                if (confirm("Excluir este cliente?")) {
-                    await deleteDoc(ref);
-                }
-            }
-        };
-
-        window.abrirModalPagos = () => {
-            const corpo = document.getElementById("lista-pagos-corpo");
-            const pagos = dadosRaw.filter((c) => !c.arquivado && c.pago);
-            corpo.innerHTML = pagos.length
-                ? pagos.map((c) => `<div style="padding:8px 0; border-bottom:1px solid #f1f5f9;"><b>${obterValor(c, "nome", "cliente") || "Sem nome"}</b> — ${obterValor(c, "painel", "servico") || "-"} (${formatarData(obterValor(c, "vencimento", "dataVencimento"))})</div>`).join("")
-                : `<p style="color:var(--text-sub); font-size:13px;">Nenhum cliente pago.</p>`;
-            document.getElementById("modal-pagos").style.display = "flex";
-        };
-
-        window.abrirModalArquivados = () => {
-            const corpo = document.getElementById("lista-arquivados-corpo");
-            const arq = dadosRaw.filter((c) => c.arquivado);
-            corpo.innerHTML = arq.length
-                ? arq.map((c) => `
-                    <div style="padding:8px 0; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center;">
-                        <span><b>${obterValor(c, "nome", "cliente") || "Sem nome"}</b></span>
-                        <button type="button" onclick="window.desarquivar('${c.id}')" style="border:none; background:#dbeafe; color:#1d4ed8; padding:6px 10px; border-radius:8px; font-weight:700; font-size:11px; cursor:pointer;">Restaurar</button>
-                    </div>
-                `).join("")
-                : `<p style="color:var(--text-sub); font-size:13px;">Nenhum cliente arquivado.</p>`;
-            document.getElementById("modal-arquivados").style.display = "flex";
-        };
-
-        window.desarquivar = async (id) => {
-            if (!logado || !db) return;
-            await updateDoc(doc(db, "usuarios", logado, "clientes", id), { arquivado: false });
-            window.abrirModalArquivados();
-        };
-
-        window.abrirModalRobo = async () => {
-            if (!logado || !db) return;
-            const snap = await getDoc(doc(db, "usuarios", logado, "config", "robo"));
-            if (snap.exists()) {
-                const cfg = snap.data();
-                document.getElementById("msg-aviso").value = cfg.msgAviso || "";
-                document.getElementById("msg-expirado").value = cfg.msgExpirado || "";
-                document.getElementById("robo-frequencia").value = cfg.frequencia || "1";
-                document.getElementById("hora-disparo-1").value = cfg.hora1 || "";
-                document.getElementById("hora-disparo-2").value = cfg.hora2 || "";
-            }
-            document.getElementById("modal-robo").style.display = "flex";
-        };
-
-        window.salvarConfigRobo = async () => {
-            if (!logado || !db) return;
-            await setDoc(doc(db, "usuarios", logado, "config", "robo"), {
-                msgAviso: document.getElementById("msg-aviso").value,
-                msgExpirado: document.getElementById("msg-expirado").value,
-                frequencia: document.getElementById("robo-frequencia").value,
-                hora1: document.getElementById("hora-disparo-1").value,
-                hora2: document.getElementById("hora-disparo-2").value
-            }, { merge: true });
-            document.getElementById("modal-robo").style.display = "none";
-            alert("Configurações salvas.");
-        };
-
-        window.confirmarSair = () => {
-            if (confirm("Deseja sair da conta?")) {
-                try {
-                    localStorage.removeItem("gestor_u");
-                    localStorage.removeItem("gestor_p");
-                } catch (_) {}
-                location.reload();
-            }
-        };
-    </script>
-</body>
-</html>
+                var telaLogin = document.getElementById("tela-login");
+                var appEl = document.getElementById("app");
+                if (tel
