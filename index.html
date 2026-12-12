@@ -5,23 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b14">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gestor Business">
 <title>Gestor Business</title>
 <style>
 :root{--bg:#070b14;--card:#101828;--card2:#0b1322;--line:#1c2740;--txt:#e2e8f0;--mut:#7c8aa5;--pri:#6366f1;--pri2:#a855f7;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:30px}
+body{margin:0;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:32px}
 button{cursor:pointer;font:inherit;color:inherit}
 input{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:inherit;width:100%;outline:none}
 input:focus{border-color:var(--pri)}
 
 /* CABEÇALHO DISCRETO */
-.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 16px 6px}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 16px 6px;flex-wrap:wrap}
 .topo h1{margin:0;font-size:16px;font-weight:700}
 .total{font-size:12px;color:var(--mut)}
-.btn-novo{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:600}
+.topo-acoes{display:flex;gap:8px;align-items:center}
+.btn-novo,.btn-instalar{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:600}
 .btn-novo:hover{border-color:var(--pri);color:#c7d2fe}
+.btn-instalar{border-color:rgba(99,102,241,.45);color:#c7d2fe;background:rgba(99,102,241,.12)}
+.btn-instalar[hidden]{display:none}
 
-.stats{display:flex;gap:14px;padding:4px 16px 0;font-size:12px;color:var(--mut)}
+.stats{display:flex;gap:14px;padding:4px 16px 0;font-size:12px;color:var(--mut);flex-wrap:wrap}
 .stats b{color:var(--txt);font-weight:700;margin-right:3px}
 .stats .warn b{color:#fcd34d}.stats .bad b{color:#fca5a5}
 
@@ -31,9 +36,21 @@ input:focus{border-color:var(--pri)}
 .tab{background:none;border:0;color:var(--mut);padding:8px 10px;font-size:13px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tab.on{color:var(--txt);border-bottom-color:var(--pri)}
 
-/* ALERTAS */
+/* MURAL DE VENCIDOS */
+.mural-vencidos{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.28);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.mural-vencidos[hidden]{display:none}
+.mural-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mural-gatilho{background:none;border:0;padding:0;display:flex;align-items:center;gap:8px;text-align:left;flex:1;color:#fecaca;font-size:13px;font-weight:700}
+.mural-qtd{background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(239,68,68,.4);border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800}
+.mural-btn-ocultar{background:rgba(15,23,42,.55);border:1px solid rgba(239,68,68,.35);color:#fecaca;border-radius:9px;padding:5px 10px;font-size:11.5px;font-weight:600}
+.mural-btn-ocultar[hidden]{display:none}
+.mural-preview{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.mural-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(11,19,34,.75);border:1px solid rgba(239,68,68,.2);border-radius:11px;padding:8px 11px;font-size:12.5px;color:#e2e8f0}
+.mural-item small{color:#fca5a5;font-weight:600;white-space:nowrap}
+.mural-dica{margin-top:6px;font-size:11.5px;color:#fca5a5;opacity:.85}
+
+/* ALERTAS (PRÓXIMOS DE VENCER) */
 .alert{display:flex;align-items:center;gap:8px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25);border-radius:12px;padding:9px 12px;font-size:12.5px;margin-bottom:6px;color:#fde68a}
-.alert.bad{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.25);color:#fca5a5}
 
 /* CARDS */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding-bottom:20px}
@@ -84,7 +101,10 @@ input:focus{border-color:var(--pri)}
     <h1>Gestor Business</h1>
     <div class="total"><span id="total">0</span> clientes</div>
   </div>
-  <button class="btn-novo" id="btnNovo">+ Novo</button>
+  <div class="topo-acoes">
+    <button class="btn-instalar" id="btnInstalar" hidden>Instalar</button>
+    <button class="btn-novo" id="btnNovo">+ Novo</button>
+  </div>
 </header>
 
 <div class="stats">
@@ -100,6 +120,20 @@ input:focus{border-color:var(--pri)}
     <button class="tab" data-aba="pagos">Pagos</button>
     <button class="tab" data-aba="arquivados">Arquivados</button>
   </nav>
+
+  <!-- Mural de clientes vencidos -->
+  <section class="mural-vencidos" id="muralVencidos" hidden>
+    <div class="mural-head">
+      <button type="button" class="mural-gatilho" id="btnExpandirVencidos" aria-expanded="false">
+        <span>⛔ Clientes vencidos</span>
+        <span class="mural-qtd" id="qtdVencidosMural">0</span>
+      </button>
+      <button type="button" class="mural-btn-ocultar" id="btnOcultarVencidos" hidden>Ocultar</button>
+    </div>
+    <div class="mural-preview" id="listaVencidosMural"></div>
+    <div class="mural-dica" id="dicaVencidosMural"></div>
+  </section>
+
   <div id="alertas"></div>
   <section class="grid" id="lista"></section>
 </main>
@@ -131,6 +165,73 @@ input:focus{border-color:var(--pri)}
 </div>
 
 <div class="toast" id="toast"></div>
+
+<script>
+// Manifesto PWA embutido (funciona em HTTPS sem arquivo externo)
+(() => {
+  const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#070b14"/><rect x="44" y="44" width="424" height="424" rx="84" fill="#101828" stroke="#6366f1" stroke-width="16"/><path d="M156 192h200M156 264h140M156 336h176" stroke="#e2e8f0" stroke-width="28" stroke-linecap="round"/><circle cx="364" cy="336" r="26" fill="#10b981"/></svg>`;
+  const iconUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
+
+  const appleLink = document.createElement("link");
+  appleLink.rel = "apple-touch-icon";
+  appleLink.href = iconUrl;
+  document.head.appendChild(appleLink);
+
+  const manifest = {
+    name: "Gestor Business",
+    short_name: "Gestor",
+    start_url: ".",
+    scope: ".",
+    display: "standalone",
+    background_color: "#070b14",
+    theme_color: "#070b14",
+    icons: [
+      { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+      { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+  const manifestUrl = URL.createObjectURL(blob);
+  const manifestLink = document.createElement("link");
+  manifestLink.rel = "manifest";
+  manifestLink.href = manifestUrl;
+  document.head.appendChild(manifestLink);
+
+  let deferredPrompt = null;
+  const btnInstalar = document.getElementById("btnInstalar");
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+  if (!isStandalone) {
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (isIOS) btnInstalar.hidden = false;
+  }
+
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    btnInstalar.hidden = false;
+  });
+
+  btnInstalar.addEventListener("click", async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      btnInstalar.hidden = true;
+      return;
+    }
+    const toast = document.getElementById("toast");
+    toast.textContent = "No Safari/Chrome: toque em Compartilhar > Adicionar à Tela de Início.";
+    toast.classList.add("on");
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => toast.classList.remove("on"), 3600);
+  });
+
+  window.addEventListener("appinstalled", () => {
+    btnInstalar.hidden = true;
+  });
+})();
+</script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -166,7 +267,7 @@ const fmt = v => v ? parse(v).toLocaleDateString("pt-BR") : "-";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const venc = c => c.vencimento || c.dataVencimento || "";
 
-let clientes = [], aba = "ativos", busca = "", editId = null;
+let clientes = [], aba = "ativos", busca = "", editId = null, vencidosExpandido = false;
 
 onSnapshot(colRef, snap => {
   clientes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -176,7 +277,6 @@ onSnapshot(colRef, snap => {
   $("#lista").innerHTML = `<div class="vazio">Erro Firestore: ${esc(err.code || err.message)}</div>`;
 });
 
-// CONFIRMAÇÃO
 function pedir(msg, perigo = false) {
   return new Promise(resolve => {
     $("#confMsg").textContent = msg;
@@ -201,17 +301,54 @@ function status(c) {
   return ["ok", "Em dia"];
 }
 
+function renderMuralVencidos(ativos) {
+  const vencidos = ativos
+    .filter(c => !c.pago && dias(venc(c)) < 0)
+    .sort((a, b) => dias(venc(a)) - dias(venc(b)));
+
+  const box = $("#muralVencidos");
+  if (!vencidos.length) {
+    box.hidden = true;
+    vencidosExpandido = false;
+    return;
+  }
+
+  box.hidden = false;
+  $("#qtdVencidosMural").textContent = vencidos.length;
+  $("#btnExpandirVencidos").setAttribute("aria-expanded", String(vencidosExpandido));
+  $("#btnOcultarVencidos").hidden = !vencidosExpandido;
+
+  const visiveis = vencidosExpandido ? vencidos : vencidos.slice(0, 2);
+  $("#listaVencidosMural").innerHTML = visiveis.map(c => {
+    const atraso = -dias(venc(c));
+    return `<div class="mural-item">
+      <span><b>${esc(c.nome)}</b> · ${esc(c.painel || "Sem painel")}</span>
+      <small>${fmt(venc(c))} (${atraso}d)</small>
+    </div>`;
+  }).join("");
+
+  if (!vencidosExpandido && vencidos.length > 2) {
+    $("#dicaVencidosMural").textContent = `Mostrando 2 de ${vencidos.length}. Toque aqui para ver todos.`;
+  } else if (vencidosExpandido) {
+    $("#dicaVencidosMural").textContent = `Exibindo todos os ${vencidos.length} vencidos.`;
+  } else {
+    $("#dicaVencidosMural").textContent = "";
+  }
+}
+
 function render() {
   const ativos = clientes.filter(c => !c.arquivado);
   $("#total").textContent = clientes.length;
   $("#sAtivos").textContent = ativos.filter(c => !c.pago).length;
   $("#sAlerta").textContent = ativos.filter(c => { const n = dias(venc(c)); return n >= 0 && n <= 3; }).length;
-  $("#sVencido").textContent = ativos.filter(c => dias(venc(c)) < 0).length;
+  $("#sVencido").textContent = ativos.filter(c => !c.pago && dias(venc(c)) < 0).length;
+
+  renderMuralVencidos(ativos);
 
   $("#alertas").innerHTML = ativos
-    .filter(c => dias(venc(c)) <= 3)
+    .filter(c => { const n = dias(venc(c)); return !c.pago && n >= 0 && n <= 3; })
     .sort((a, b) => dias(venc(a)) - dias(venc(b)))
-    .map(c => { const n = dias(venc(c)); return `<div class="alert ${n < 0 ? "bad" : ""}">${n < 0 ? "⛔" : "⏰"} <b>${esc(c.nome)}</b> ${n < 0 ? "venceu em" : "vence em"} ${fmt(venc(c))}</div>`; })
+    .map(c => { const n = dias(venc(c)); return `<div class="alert">⏰ <b>${esc(c.nome)}</b> vence em ${fmt(venc(c))}</div>`; })
     .join("");
 
   let lista = clientes.filter(c =>
@@ -244,6 +381,15 @@ function card(c) {
     </div>
   </div>`;
 }
+
+$("#btnExpandirVencidos").onclick = () => {
+  vencidosExpandido = true;
+  render();
+};
+$("#btnOcultarVencidos").onclick = () => {
+  vencidosExpandido = false;
+  render();
+};
 
 window.acao = async (tipo, id) => {
   const c = clientes.find(x => x.id === id);
